@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Design system · Clink</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1 1" />
+          <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1-1" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19.5 5.5a5 5 0 0 0-7.5 0 5 5 0 0 0-7.5 0c-2 2-2 5 0 7L12 20l7.5-7.5c2-2 2-5 0-7Z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="tokens-content">
+      <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px">
+        <a href="index.html" class="brand" aria-label="Clink, retour à la maquette">
+          <span class="brand__mark" aria-hidden="true">
+            <svg class="icon icon--sm"><use href="#i-link" /></svg>
+          </span>
+          <span class="brand__name">Clink</span>
+        </a>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <a class="btn btn-ghost btn-sm" href="index.html">Fil</a>
+          <a class="btn btn-ghost btn-sm" href="etats.html">États</a>
+          <button class="btn btn-outline btn-icon btn-sm" type="button" data-theme-toggle aria-label="Changer de thème">
+            <svg class="icon" data-theme-icon><use href="#i-moon" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <h1>Design system Clink</h1>
+      <p class="page-subtitle">Tokens, typographie et composants repris de DESIGN.md §14. Mode clair et sombre.</p>
+
+      <section class="token-section" aria-labelledby="t-couleurs">
+        <h2 id="t-couleurs">Couleurs sémantiques</h2>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--background)"></div>
+            <div class="swatch__meta"><strong>Background</strong><span>--background</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--foreground)"></div>
+            <div class="swatch__meta"><strong>Foreground</strong><span>--foreground</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--card)"></div>
+            <div class="swatch__meta"><strong>Card</strong><span>--card</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--primary)"></div>
+            <div class="swatch__meta"><strong>Primary</strong><span>--primary</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--secondary)"></div>
+            <div class="swatch__meta"><strong>Secondary</strong><span>--secondary</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--muted-foreground)"></div>
+            <div class="swatch__meta"><strong>Mué</strong><span>--muted-foreground</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--brand)"></div>
+            <div class="swatch__meta"><strong>Brand</strong><span>--brand</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--border)"></div>
+            <div class="swatch__meta"><strong>Border</strong><span>--border</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--success-strong)"></div>
+            <div class="swatch__meta"><strong>Succès</strong><span>--success-strong</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--destructive)"></div>
+            <div class="swatch__meta"><strong>Danger</strong><span>--destructive</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--warning)"></div>
+            <div class="swatch__meta"><strong>Attention</strong><span>--warning</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--ring)"></div>
+            <div class="swatch__meta"><strong>Anneau de focus</strong><span>--ring</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="token-section" aria-labelledby="t-typo">
+        <h2 id="t-typo">Typographie</h2>
+        <div class="card" style="padding: 8px 16px">
+          <div class="type-row">
+            <span class="type-row__sample" style="font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.02em">Titre de page</span>
+            <span class="type-row__meta">28 / 36 · 700</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__sample" style="font-size: 1.375rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.02em">Titre de section</span>
+            <span class="type-row__meta">22 / 28 · 600</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__sample" style="font-size: 1.125rem; line-height: 1.625rem; font-weight: 600">Titre de carte</span>
+            <span class="type-row__meta">18 / 26 · 600</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__sample">Corps de texte — 16 px, interligne 1,5, mesure 65 à 75 caractères.</span>
+            <span class="type-row__meta">16 / 24 · 400</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__sample" style="font-size: 0.875rem">Texte secondaire et métadonnées</span>
+            <span class="type-row__meta">14 / 20 · 400</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row__sample" style="font-size: 0.75rem; color: var(--muted-foreground)">Légende · dernier niveau lisible</span>
+            <span class="type-row__meta">12 / 16 · 400</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="token-section" aria-labelledby="t-elevation">
+        <h2 id="t-elevation">Rayon, ombres et mouvement</h2>
+        <div class="swatches" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))">
+          <div class="card component-row" style="justify-content: space-between">
+            <span style="font-size: 13px; font-weight: 600">Carte</span>
+            <span class="badge badge-outline">shadow-card</span>
+          </div>
+          <div class="card component-row" style="justify-content: space-between; box-shadow: var(--elevation-popover)">
+            <span style="font-size: 13px; font-weight: 600">Menu flottant</span>
+            <span class="badge badge-outline">shadow-popover</span>
+          </div>
+          <div class="card component-row" style="justify-content: space-between">
+            <span style="font-size: 13px; font-weight: 600">Rayon</span>
+            <span class="badge badge-outline">14 px</span>
+          </div>
+          <div class="card component-row" style="justify-content: space-between">
+            <span style="font-size: 13px; font-weight: 600">Transition</span>
+            <span class="badge badge-outline">180 ms ease-out</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="token-section" aria-labelledby="t-composants">
+        <h2 id="t-composants">Composants</h2>
+        <div class="card" style="display: flex; flex-direction: column; gap: 0">
+          <div class="component-row" style="border-bottom: 1px solid var(--border)">
+            <button class="btn btn-primary" type="button">
+              <svg class="icon icon--sm"><use href="#i-plus" /></svg>
+              Action primaire
+            </button>
+            <button class="btn btn-secondary" type="button">Secondaire</button>
+            <button class="btn btn-outline" type="button">Contour</button>
+            <button class="btn btn-ghost" type="button">Discret</button>
+            <button class="btn btn-primary" type="button" aria-busy="true" disabled>
+              <span class="spinner" aria-hidden="true"></span>
+              Enregistrement…
+            </button>
+          </div>
+          <div class="component-row" style="border-bottom: 1px solid var(--border)">
+            <span class="avatar" aria-hidden="true">AD</span>
+            <span class="avatar avatar--sm" aria-hidden="true">MN</span>
+            <span class="badge badge-secondary">Brouillon</span>
+            <span class="badge badge-success">Publié</span>
+            <span class="badge badge-outline">Projet</span>
+            <span class="badge badge-brand">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-heart" /></svg>
+              Nouveau
+            </span>
+          </div>
+          <div class="component-row" style="border-bottom: 1px solid var(--border)">
+            <button class="action-btn" type="button" data-like aria-pressed="true">
+              <svg class="icon"><use href="#i-heart" /></svg>
+              <span class="action-btn__label" data-like-count>24</span>
+              <span class="sr-only">J’aime</span>
+            </button>
+            <span class="badge badge-outline">Cible tactile ≥ 44 px</span>
+          </div>
+          <div class="component-row" style="border-bottom: 1px solid var(--border)">
+            <div class="field">
+              <label for="token-input">Nom affiché</label>
+              <input id="token-input" type="text" placeholder="Awa Diop" />
+            </div>
+          </div>
+          <div class="component-row">
+            <div class="banner banner--error" role="note" style="flex: 1">
+              <svg class="icon" aria-hidden="true" style="color: var(--danger-strong)"><use href="#i-heart" /></svg>
+              <div class="banner__content">
+                <div class="banner__title">Message d’erreur</div>
+                <p class="banner__text">Le focus clavier utilise un anneau de 3 px et un décalage de 2 px.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

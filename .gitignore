@@ -32,6 +32,8 @@ next-env.d.ts
 
 # — secrets & certificats (TURN WebRTC, TLS) —
 .secrets/
+render-api-key
+render-api-key.*
 .neon
 *.pem
 *.key

@@ -24,7 +24,7 @@ export function PostFeed({ initialPage }: { initialPage: PostFeedPage }) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {page.edges.map((edge) => (
         <PostCard
           key={edge.cursor}
@@ -35,9 +35,9 @@ export function PostFeed({ initialPage }: { initialPage: PostFeedPage }) {
       ))}
 
       {page.hasNextPage ? (
-        <div className="flex justify-center">
-          <Button variant="outline" onClick={handleMore} disabled={pending}>
-            {pending ? "Chargement..." : "Voir plus"}
+        <div className="flex justify-center pt-1">
+          <Button variant="outline" onClick={handleMore} disabled={pending} className="min-h-11">
+            {pending ? "Chargement..." : "Voir plus de posts"}
           </Button>
         </div>
       ) : null}

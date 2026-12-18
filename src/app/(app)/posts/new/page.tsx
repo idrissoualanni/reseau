@@ -24,7 +24,7 @@ export default async function NewPostPage() {
     <PageShell width="feed" className="space-y-6">
       <div className="space-y-2">
         <Link
-          href="/posts"
+          href="/"
           className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-sm text-sm outline-none focus-visible:ring-2"
         >
           <ArrowLeft className="size-4" aria-hidden />

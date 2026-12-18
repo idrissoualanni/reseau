@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { Link2 } from "lucide-react";
 import { AppSidebar, type SidebarUser } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getPlatformAdminProfile, toAdminContext } from "@/lib/admin";
 import { getSession } from "@/lib/auth";
 import { isEmailVerified } from "@/lib/auth-guard";
@@ -36,11 +39,21 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <SidebarProvider>
       <AppSidebar user={user} isAdmin={isAdmin} />
       <SidebarInset>
-        <div className="border-border bg-background/80 sticky top-0 z-30 flex h-12 items-center border-b px-4 backdrop-blur md:hidden">
-          <SidebarTrigger />
-          <span className="text-foreground ml-2 text-base font-semibold tracking-tight">
-            Réseau
-          </span>
+        <div className="border-border bg-background/85 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 backdrop-blur md:hidden">
+          <SidebarTrigger className="size-11" />
+          <Link
+            href="/"
+            aria-label="Clink, accueil"
+            className="focus-visible:ring-ring inline-flex items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2"
+          >
+            <span className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-sm">
+              <Link2 className="size-4" aria-hidden="true" />
+            </span>
+            <span className="text-foreground text-lg font-bold tracking-tight">Clink</span>
+          </Link>
+          <div className="ml-auto">
+            <ThemeToggle />
+          </div>
         </div>
         <main className="flex-1">{children}</main>
       </SidebarInset>

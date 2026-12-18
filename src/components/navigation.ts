@@ -1,8 +1,8 @@
 import {
   Compass,
   FolderKanban,
+  Home,
   Layers,
-  MessageSquare,
   MessagesSquare,
   PenLine,
   Shield,
@@ -20,8 +20,8 @@ export type NavItem = {
 // Navigation V1 commune (design system §6) : identique en haut sur desktop et
 // en bas sur mobile, pour un parcours cohérent entre les tailles d'écran.
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Projets", icon: Layers },
-  { href: "/posts", label: "Posts", icon: MessageSquare },
+  { href: "/", label: "Actualités", icon: Home },
+  { href: "/projects", label: "Projets", icon: Layers },
   { href: "/messages", label: "Messages", icon: MessagesSquare },
   { href: "/spaces", label: "Espaces", icon: Users },
   { href: "/search", label: "Recherche", icon: Compass },

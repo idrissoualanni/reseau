@@ -11,7 +11,7 @@ export default function SettingsPage() {
       <header className="mb-8 space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">Paramètres</h1>
         <p className="text-muted-foreground text-sm">
-          Personnalise l&apos;apparence de Réseau sur cet appareil.
+          Personnalise l&apos;apparence de Clink sur cet appareil.
         </p>
       </header>
 

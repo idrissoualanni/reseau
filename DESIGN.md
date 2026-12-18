@@ -1,4 +1,4 @@
-# DESIGN.md — Réseau
+# DESIGN.md — Clink
 
 > **Lu avant chaque écran.** Ce fichier est la référence UI/UX du projet. Ordre de priorité :
 > `DESIGN.md` > `docs/design-system.md` (journal d'implémentation) > `docs/ux/<page>.md` (parcours).
@@ -9,7 +9,7 @@
 
 | Élément | Valeur |
 |---|---|
-| Produit | Réseau — réseau social où le profil se construit sur des preuves (projets, compétences) |
+| Produit | Clink — réseau social où le profil se construit sur des preuves (projets, compétences) |
 | Utilisateurs | Étudiants et jeunes actifs, 18–30 ans, mobile en priorité, connexion parfois lente |
 | Actions clés | Publier un post/projet, consulter le fil, compléter son profil, rechercher, échanger |
 | Personnalité | Sobre, crédible, chaleureux, moderne, rassurant |
@@ -17,7 +17,7 @@
 | À éviter | Style générique de template, surcharge visuelle, dégradés décoratifs, couleurs agressives, emojis en guise d'icônes |
 | Stack | Next.js App Router · Tailwind CSS v4 · shadcn/ui (`new-york`, base `neutral`) · lucide-react |
 | Marché | Français, Afrique de l'Ouest ; paiement mobile money hors périmètre UI actuel |
-| Contraintes | Thème clair **et** sombre · mobile 360 px · réseau lent · logo textuel « Réseau » · Turnstile en attente (ne doit pas bloquer) |
+| Contraintes | Thème clair **et** sombre · mobile 360 px · réseau lent · logo textuel « Clink » · Turnstile en attente (ne doit pas bloquer) |
 
 **Décision du 2026-10-29** : le violet actuel reste la couleur primaire (le bleu `#2F66DB`
 d'`AGENTS.md` est remplacé). Les neutres, le rayon 14 px, Inter et la surface `#F6F8FC`
@@ -445,7 +445,7 @@ Mapping shadcn : `--background` = page, `--card` = surface blanche, `--accent` =
 | 4 | Rayon et police | 14 px + Inter (tokens AGENTS) | 10 px + Geist (état antérieur) |
 | 5 | Thème sombre | Conservé, palette dérivée | Clair uniquement |
 | 6 | Primitives manquantes | Non installées (dialog, toast, alert, table) | Ajouter via shadcn et documenter ici |
-| 7 | Nom du produit | « Réseau » provisoire | `docs/open-decisions.md` #4 |
+| 7 | Nom du produit | « Clink » (remplace « Réseau ») | `docs/open-decisions.md` #4 |
 | 8 | Ratio des images de post | 4:5 à 16:9, max 5 Mo | Ratio unique 1:1 |
 
 Toute modification de ce tableau doit être répercutée dans `AGENTS.md` et

@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Réseau — profils et projets",
-    template: "%s · Réseau",
+    default: "Clink — profils et projets",
+    template: "%s · Clink",
   },
   description:
     "Le réseau social où le profil se construit sur des preuves, pas sur des déclarations.",

@@ -23,7 +23,7 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
   return (
     <span
       className={cn(
-        "bg-secondary text-secondary-foreground inline-flex items-center justify-center overflow-hidden rounded-full font-semibold",
+        "bg-secondary text-primary inline-flex items-center justify-center overflow-hidden rounded-full font-semibold",
         dimensions,
         className,
       )}

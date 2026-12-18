@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Actualités · Clink</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V21h14V9.5" />
+          <path d="M9.5 21v-6h5v6" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+          <path d="m3 13 9 5 9-5" />
+          <path d="m3 18 9 5 9-5" />
+        </symbol>
+        <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m15.5 8.5-2 5-5 2 2-5Z" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+          <path d="M3 11h18" />
+        </symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19.5 5.5a5 5 0 0 0-7.5 0 5 5 0 0 0-7.5 0c-2 2-2 5 0 7L12 20l7.5-7.5c2-2 2-5 0-7Z" />
+        </symbol>
+        <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20l1-4.2A8.3 8.3 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4Z" />
+        </symbol>
+        <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="12" r="1.6" />
+          <circle cx="12" cy="12" r="1.6" />
+          <circle cx="19" cy="12" r="1.6" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </symbol>
+        <symbol id="i-chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />
+        </symbol>
+        <symbol id="i-panel-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M9 4v16M16 10l-2 2 2 2" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1 1" />
+          <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1-1" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 6-6 6 6 6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 6 6 6-6 6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="app-shell" id="appShell">
+      <div class="sidebar-overlay" data-nav-close></div>
+
+      <aside class="sidebar" id="appSidebar" aria-label="Navigation principale">
+        <div class="sidebar__header">
+          <a href="index.html" class="brand" aria-label="Clink, accueil">
+            <span class="brand__mark" aria-hidden="true">
+              <svg class="icon icon--sm"><use href="#i-link" /></svg>
+            </span>
+            <span class="brand__name">Clink</span>
+          </a>
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" data-nav-close aria-label="Fermer le menu">
+            <svg class="icon icon--sm"><use href="#i-x" /></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Navigation">
+          <div class="nav-label">Explorer</div>
+          <div class="nav">
+            <a class="nav__item is-active" href="index.html" aria-current="page">
+              <svg class="icon"><use href="#i-home" /></svg>
+              <span>Actualités</span>
+            </a>
+            <a class="nav__item" href="#projets">
+              <svg class="icon"><use href="#i-layers" /></svg>
+              <span>Projets</span>
+            </a>
+            <a class="nav__item" href="#messages">
+              <svg class="icon"><use href="#i-message" /></svg>
+              <span>Messages</span>
+              <span class="nav__count" aria-label="3 non lus">3</span>
+            </a>
+            <a class="nav__item" href="#espaces">
+              <svg class="icon"><use href="#i-users" /></svg>
+              <span>Espaces</span>
+            </a>
+            <a class="nav__item" href="#recherche">
+              <svg class="icon"><use href="#i-compass" /></svg>
+              <span>Recherche</span>
+            </a>
+          </div>
+
+          <div class="nav-label" style="margin-top: 12px">Mon espace</div>
+          <div class="nav">
+            <a class="nav__item" href="#mes-projets">
+              <svg class="icon"><use href="#i-folder" /></svg>
+              <span>Mes projets</span>
+            </a>
+            <a class="nav__item" href="#mes-posts">
+              <svg class="icon"><use href="#i-pen" /></svg>
+              <span>Mes posts</span>
+            </a>
+            <a class="nav__item" href="#mon-profil">
+              <svg class="icon"><use href="#i-user" /></svg>
+              <span>Mon profil</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="sidebar__footer">
+          <button class="user-chip" type="button" aria-label="Ouvrir le menu du compte">
+            <span class="avatar avatar--image" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" fill="var(--secondary)" />
+                <circle cx="20" cy="16" r="7" fill="var(--primary)" opacity="0.85" />
+                <path d="M7 38c1.5-8 7-12 13-12s11.5 4 13 12Z" fill="var(--primary)" opacity="0.5" />
+              </svg>
+            </span>
+            <span class="user-chip__meta">
+              <span class="user-chip__name">Awa Diop</span>
+              <span class="user-chip__mail">awa.diop@exemple.sn</span>
+            </span>
+            <svg class="icon icon--sm" style="color: var(--muted-foreground)"><use href="#i-chevrons" /></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="mobile-topbar">
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" data-nav-open aria-label="Ouvrir le menu" aria-controls="appSidebar" aria-expanded="false">
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <a href="index.html" class="brand" aria-label="Clink, accueil">
+            <span class="brand__mark" aria-hidden="true">
+              <svg class="icon icon--sm"><use href="#i-link" /></svg>
+            </span>
+            <span class="brand__name">Clink</span>
+          </a>
+          <button class="btn btn-ghost btn-icon btn-sm" type="button" data-theme-toggle aria-label="Passer en thème sombre">
+            <svg class="icon" data-theme-icon><use href="#i-moon" /></svg>
+          </button>
+        </header>
+
+        <main class="content">
+          <div class="page-head">
+            <div>
+              <h1>Actualités</h1>
+              <p class="page-subtitle">Tout ce que publie la communauté, au fil du temps.</p>
+            </div>
+            <a class="btn btn-primary" href="#publier">
+              <svg class="icon icon--sm"><use href="#i-plus" /></svg>
+              <span class="btn-label">Publier un post</span>
+            </a>
+          </div>
+
+          <section class="card composer" aria-label="Créer un post">
+            <span class="avatar avatar--image" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" fill="var(--secondary)" />
+                <circle cx="20" cy="16" r="7" fill="var(--primary)" opacity="0.85" />
+                <path d="M7 38c1.5-8 7-12 13-12s11.5 4 13 12Z" fill="var(--primary)" opacity="0.5" />
+              </svg>
+            </span>
+            <a class="composer__trigger" href="#publier">
+              Quoi de neuf, Awa&nbsp;?
+              <span class="composer__hint">Photo, texte…</span>
+            </a>
+          </section>
+
+          <section class="feed" aria-label="Fil d’actualité">
+            <article class="card post-card" id="post-1">
+              <header class="post-head">
+                <a class="post-author" href="#awa-diop">
+                  <span class="avatar" aria-hidden="true">AD</span>
+                  <span class="post-author__meta">
+                    <span class="post-author__name">Awa Diop</span>
+                    <time class="post-author__time" datetime="2026-12-18T09:20:00Z">il y a 2 h</time>
+                  </span>
+                </a>
+                <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Options du post">
+                  <svg class="icon"><use href="#i-more" /></svg>
+                </button>
+              </header>
+
+              <a class="post-body" href="#post-1">
+                <p>Premier prototype de l’app de covoiturage entre étudiants : la carte affiche les trajets en temps réel. Il me reste à tester la version mobile en 3G.</p>
+                <span class="post-body__more">
+                  Lire la suite
+                  <svg class="icon icon--sm"><use href="#i-arrow-right" /></svg>
+                </span>
+              </a>
+
+              <div class="post-media" data-gallery>
+                <svg class="media-slide" viewBox="0 0 800 1000" role="img" aria-label="Illustration : carte de trajets entre campus">
+                  <rect width="800" height="1000" fill="var(--secondary)" />
+                  <g opacity="0.9">
+                    <circle cx="620" cy="190" r="150" fill="var(--brand)" opacity="0.18" />
+                    <circle cx="620" cy="190" r="72" fill="var(--brand)" opacity="0.35" />
+                    <rect x="90" y="110" width="420" height="250" rx="28" fill="var(--card)" />
+                    <rect x="130" y="160" width="180" height="18" rx="9" fill="var(--primary)" opacity="0.8" />
+                    <rect x="130" y="198" width="300" height="12" rx="6" fill="var(--muted-foreground)" opacity="0.45" />
+                    <rect x="130" y="228" width="240" height="12" rx="6" fill="var(--muted-foreground)" opacity="0.3" />
+                    <path d="M120 860C220 720 240 640 360 610s210 40 320-90" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" opacity="0.7" />
+                    <circle cx="360" cy="610" r="26" fill="var(--primary)" />
+                    <circle cx="120" cy="860" r="18" fill="var(--brand)" />
+                    <circle cx="680" cy="520" r="18" fill="var(--brand)" opacity="0.75" />
+                    <rect x="120" y="700" width="150" height="110" rx="20" fill="var(--card)" opacity="0.92" />
+                  </g>
+                </svg>
+                <svg class="media-slide" viewBox="0 0 800 1000" role="img" aria-label="Illustration : écran de réservation du trajet" hidden>
+                  <rect width="800" height="1000" fill="var(--secondary)" />
+                  <g>
+                    <rect x="190" y="120" width="420" height="760" rx="44" fill="var(--card)" />
+                    <rect x="230" y="210" width="180" height="18" rx="9" fill="var(--primary)" opacity="0.85" />
+                    <rect x="230" y="252" width="270" height="12" rx="6" fill="var(--muted-foreground)" opacity="0.4" />
+                    <rect x="230" y="330" width="340" height="150" rx="24" fill="var(--secondary)" />
+                    <rect x="260" y="366" width="150" height="14" rx="7" fill="var(--primary)" opacity="0.7" />
+                    <rect x="260" y="404" width="210" height="10" rx="5" fill="var(--muted-foreground)" opacity="0.4" />
+                    <rect x="230" y="520" width="340" height="120" rx="24" fill="var(--secondary)" />
+                    <rect x="230" y="710" width="340" height="72" rx="22" fill="var(--primary)" />
+                    <rect x="320" y="741" width="160" height="12" rx="6" fill="var(--primary-foreground)" opacity="0.9" />
+                  </g>
+                </svg>
+                <span class="media-counter" data-gallery-counter>1 / 2</span>
+                <button class="media-nav media-nav--prev" type="button" data-gallery-prev aria-label="Image précédente">
+                  <svg class="icon icon--sm"><use href="#i-chevron-left" /></svg>
+                </button>
+                <button class="media-nav media-nav--next" type="button" data-gallery-next aria-label="Image suivante">
+                  <svg class="icon icon--sm"><use href="#i-chevron-right" /></svg>
+                </button>
+              </div>
+
+              <div class="post-actions">
+                <button class="action-btn" type="button" data-like aria-pressed="true">
+                  <svg class="icon"><use href="#i-heart" /></svg>
+                  <span class="action-btn__label" data-like-count>24</span>
+                  <span class="sr-only">J’aime</span>
+                </button>
+                <a class="action-btn" href="#commentaires-1">
+                  <svg class="icon"><use href="#i-comment" /></svg>
+                  <span class="action-btn__label">5</span>
+                  <span class="sr-only">commentaires</span>
+                </a>
+              </div>
+
+              <div class="post-comments" id="commentaires-1">
+                <a class="post-comments__all" href="#commentaires-1">Voir les 5 commentaires</a>
+                <p class="comment">
+                  <a class="comment__author" href="#moussa">Moussa Ndiaye</a>
+                  <span class="comment__text"> ça rend vraiment bien, tu partages le code ?</span>
+                </p>
+                <p class="comment">
+                  <a class="comment__author" href="#fatou">Fatou Sow</a>
+                  <span class="comment__text">Hâte de tester la version mobile.</span>
+                </p>
+                <div class="post-comments__add">
+                  <a href="#commentaires-1">Répondre</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card post-card" id="post-2">
+              <header class="post-head">
+                <a class="post-author" href="#moussa">
+                  <span class="avatar" aria-hidden="true">MN</span>
+                  <span class="post-author__meta">
+                    <span class="post-author__name">Moussa Ndiaye</span>
+                    <time class="post-author__time" datetime="2026-12-18T06:40:00Z">il y a 5 h</time>
+                  </span>
+                </a>
+                <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Options du post">
+                  <svg class="icon"><use href="#i-more" /></svg>
+                </button>
+              </header>
+
+              <a class="post-body" href="#post-2">
+                <p>Je cherche deux personnes pour un projet de data visualisation sur les transports à Dakar. Stack libre, rendu en janvier. Écrivez-moi si ça vous dit.</p>
+              </a>
+
+              <div class="post-actions">
+                <button class="action-btn" type="button" data-like aria-pressed="false">
+                  <svg class="icon"><use href="#i-heart" /></svg>
+                  <span class="action-btn__label" data-like-count>12</span>
+                  <span class="sr-only">J’aime</span>
+                </button>
+                <a class="action-btn" href="#commentaires-2">
+                  <svg class="icon"><use href="#i-comment" /></svg>
+                  <span class="action-btn__label">3</span>
+                  <span class="sr-only">commentaires</span>
+                </a>
+              </div>
+
+              <div class="post-comments" id="commentaires-2">
+                <a class="post-comments__all" href="#commentaires-2">Voir les 3 commentaires</a>
+                <p class="comment">
+                  <a class="comment__author" href="#awa-diop">Awa Diop</a>
+                  <span class="comment__text"> Intéressée par la partie carte.</span>
+                </p>
+                <p class="comment">
+                  <a class="comment__author" href="#ibrahima">Ibrahima Fall</a>
+                  <span class="comment__text"> Je t’envoie un message ce soir.</span>
+                </p>
+                <div class="post-comments__add">
+                  <a href="#commentaires-2">Répondre</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card post-card" id="post-3">
+              <header class="post-head">
+                <a class="post-author" href="#fatou">
+                  <span class="avatar" aria-hidden="true">FS</span>
+                  <span class="post-author__meta">
+                    <span class="post-author__name">Fatou Sow</span>
+                    <time class="post-author__time" datetime="2026-12-17T18:05:00Z">hier</time>
+                  </span>
+                </a>
+                <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Options du post">
+                  <svg class="icon"><use href="#i-more" /></svg>
+                </button>
+              </header>
+
+              <a class="post-body" href="#post-3">
+                <p>Retour sur le hackathon de samedi : notre équipe a présenté un assistant de révision pour les examens. Merci à tous ceux qui sont passés nous voir.</p>
+              </a>
+
+              <div class="post-media post-media--wide">
+                <svg viewBox="0 0 800 450" role="img" aria-label="Illustration : scène de présentation au hackathon">
+                  <rect width="800" height="450" fill="var(--secondary)" />
+                  <circle cx="660" cy="110" r="90" fill="var(--brand)" opacity="0.22" />
+                  <rect x="90" y="90" width="420" height="270" rx="24" fill="var(--card)" />
+                  <rect x="130" y="140" width="200" height="20" rx="10" fill="var(--primary)" opacity="0.85" />
+                  <rect x="130" y="184" width="300" height="12" rx="6" fill="var(--muted-foreground)" opacity="0.4" />
+                  <rect x="130" y="214" width="250" height="12" rx="6" fill="var(--muted-foreground)" opacity="0.3" />
+                  <rect x="130" y="270" width="140" height="44" rx="14" fill="var(--primary)" />
+                  <circle cx="620" cy="330" r="40" fill="var(--primary)" opacity="0.75" />
+                  <circle cx="700" cy="300" r="24" fill="var(--brand)" opacity="0.7" />
+                </svg>
+              </div>
+
+              <div class="post-actions">
+                <button class="action-btn" type="button" data-like aria-pressed="false">
+                  <svg class="icon"><use href="#i-heart" /></svg>
+                  <span class="action-btn__label" data-like-count>41</span>
+                  <span class="sr-only">J’aime</span>
+                </button>
+                <a class="action-btn" href="#commentaires-3">
+                  <svg class="icon"><use href="#i-comment" /></svg>
+                  <span class="action-btn__label">7</span>
+                  <span class="sr-only">commentaires</span>
+                </a>
+              </div>
+
+              <div class="post-comments" id="commentaires-3">
+                <a class="post-comments__all" href="#commentaires-3">Voir les 7 commentaires</a>
+                <p class="comment">
+                  <a class="comment__author" href="#awa-diop">Awa Diop</a>
+                  <span class="comment__text"> Bravo pour la démo !</span>
+                </p>
+                <div class="post-comments__add">
+                  <a href="#commentaires-3">Répondre</a>
+                </div>
+              </div>
+            </article>
+
+            <div class="feed-more">
+              <button class="btn btn-outline" type="button">Voir plus de posts</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

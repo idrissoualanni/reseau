@@ -48,22 +48,21 @@ export function PostLikeButton({
         type="button"
         variant="ghost"
         size="sm"
-        className="text-muted-foreground hover:text-foreground gap-1.5 px-2"
+        className={cn(
+          "text-muted-foreground hover:bg-accent hover:text-foreground min-h-11 gap-1.5 rounded-sm px-2.5",
+          hasLiked && "text-primary hover:text-primary",
+        )}
         onClick={() => void handleToggle()}
         disabled={pending}
         aria-pressed={hasLiked}
         aria-label={`${hasLiked ? "Retirer le j'aime" : "Aimer ce post"} (${likeCount})`}
       >
         {pending ? (
-          <Loader2 className="size-4 animate-spin" />
+          <Loader2 className="size-5 animate-spin" />
         ) : (
-          <Heart
-            className={cn("size-4", hasLiked && "fill-current text-destructive")}
-          />
+          <Heart className={cn("size-5", hasLiked && "fill-primary/20 text-primary")} />
         )}
-        <span className="text-xs font-medium tabular-nums">
-          {likeCount > 0 ? likeCount : "J'aime"}
-        </span>
+        <span className="text-sm font-medium tabular-nums">{likeCount}</span>
       </Button>
       {error ? (
         <p className="text-destructive text-xs" role="alert">

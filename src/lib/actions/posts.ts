@@ -86,7 +86,7 @@ export async function createPostAction(
   );
   if (!result.ok) return toErrorState(result.error);
 
-  revalidatePath("/posts");
+  revalidatePath("/");
   redirect(`/posts#post-${result.post.id}`);
 }
 
@@ -115,7 +115,7 @@ export async function updatePostAction(
     return toErrorState(error);
   }
 
-  revalidatePath("/posts");
+  revalidatePath("/");
   revalidatePath("/me/posts");
   revalidatePath(`/posts/${parsed.data.id}`);
   redirect(`/posts/${parsed.data.id}`);
@@ -133,7 +133,7 @@ export async function deletePostAndRedirectAction(formData: FormData): Promise<P
     return toErrorState(error);
   }
 
-  revalidatePath("/posts");
+  revalidatePath("/");
   revalidatePath("/me/posts");
   redirect("/me/posts");
 }
@@ -147,7 +147,7 @@ export async function togglePostLikeAction(
 
   try {
     const data = await togglePostLike(ctx, parsed.data);
-    revalidatePath("/posts");
+    revalidatePath("/");
     revalidatePath(`/posts/${parsed.data}`);
     return { ok: true, data };
   } catch (error) {
@@ -168,7 +168,7 @@ export async function deletePostAction(formData: FormData): Promise<PostFormStat
     return toErrorState(error);
   }
 
-  revalidatePath("/posts");
+  revalidatePath("/");
   return { success: "Post supprimé." };
 }
 
@@ -190,7 +190,7 @@ export async function addCommentAction(
     return toErrorState(error);
   }
 
-  revalidatePath("/posts");
+  revalidatePath("/");
   return { success: "Commentaire ajouté." };
 }
 
@@ -206,7 +206,7 @@ export async function deleteCommentAction(formData: FormData): Promise<PostFormS
     return toErrorState(error);
   }
 
-  revalidatePath("/posts");
+  revalidatePath("/");
   return { success: "Commentaire supprimé." };
 }
 

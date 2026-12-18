@@ -177,7 +177,7 @@ export async function ensurePublishedIdentity(profileId: string): Promise<Identi
   if (payload.key) {
     if (!local || local.keyId !== payload.key.keyId) {
       throw new E2EKeyError(
-        "Ta clé privée est enregistrée dans le navigateur où tu as activé la messagerie. Ouvre Réseau depuis ce navigateur pour lire tes messages. La récupération sur un nouvel appareil n'est pas encore disponible.",
+        "Ta clé privée est enregistrée dans le navigateur où tu as activé la messagerie. Ouvre Clink depuis ce navigateur pour lire tes messages. La récupération sur un nouvel appareil n'est pas encore disponible.",
       );
     }
     return local;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ChevronsUpDown,
+  Link2,
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
@@ -69,64 +70,80 @@ function SidebarCollapseButton() {
   );
 }
 
+const EXPLORE_HREFS = new Set(["/", "/projects", "/messages", "/spaces", "/search"]);
+
+const NAV_GROUPS = [
+  { label: "Explorer", items: NAV_ITEMS.filter((item) => EXPLORE_HREFS.has(item.href)) },
+  { label: "Mon espace", items: NAV_ITEMS.filter((item) => !EXPLORE_HREFS.has(item.href)) },
+];
+
 export function AppSidebar({ user, isAdmin = false }: { user: SidebarUser | null; isAdmin?: boolean }) {
   const pathname = usePathname();
 
+  const navButtonClass =
+    "text-muted-foreground hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-primary min-h-11 gap-3 rounded-md px-3 data-[active=true]:font-semibold [&>svg]:size-5";
+
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <div className="flex items-center gap-2 px-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-          <Link
-            href="/"
-            className="text-foreground text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden"
-          >
-            Réseau
-          </Link>
-          <div className="ml-auto group-data-[collapsible=icon]:ml-0">
-            <SidebarCollapseButton />
-          </div>
+      <SidebarHeader className="flex-row items-center justify-between gap-2 px-4 pt-5 pb-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
+        <Link
+          href="/"
+          aria-label="Clink, accueil"
+          className="focus-visible:ring-ring inline-flex items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2"
+        >
+          <span className="bg-primary text-primary-foreground grid size-8 shrink-0 place-items-center rounded-sm">
+            <Link2 className="size-4" aria-hidden="true" />
+          </span>
+          <span className="text-foreground text-lg font-bold tracking-tight group-data-[collapsible=icon]:hidden">
+            Clink
+          </span>
+        </Link>
+        <div className="group-data-[collapsible=icon]:hidden">
+          <SidebarCollapseButton />
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Navigation</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-                const target =
-                  href === "/me/profile" && user ? `/u/${user.username}` : href;
-                const active =
-                  target === "/" ? pathname === "/" : pathname.startsWith(target);
-                return (
-                  <SidebarMenuItem key={href}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={active}
-                      tooltip={label}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      <Link href={target}>
-                        <Icon />
-                        <span>{label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        {isAdmin ? (
-          <SidebarGroup>
-            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+        {NAV_GROUPS.map((group) => (
+          <SidebarGroup key={group.label} className="px-3 py-2">
+            <SidebarGroupLabel className="text-muted-foreground px-3">{group.label}</SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-0.5">
+                {group.items.map(({ href, label, icon: Icon }) => {
+                  const target = href === "/me/profile" && user ? `/u/${user.username}` : href;
+                  const active = target === "/" ? pathname === "/" : pathname.startsWith(target);
+                  return (
+                    <SidebarMenuItem key={href}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={active}
+                        tooltip={label}
+                        aria-current={active ? "page" : undefined}
+                        className={navButtonClass}
+                      >
+                        <Link href={target}>
+                          <Icon />
+                          <span>{label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+        {isAdmin ? (
+          <SidebarGroup className="px-3 py-2">
+            <SidebarGroupLabel className="text-muted-foreground px-3">Administration</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5">
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     isActive={pathname.startsWith(ADMIN_NAV_ITEM.href)}
                     tooltip={ADMIN_NAV_ITEM.label}
                     aria-current={pathname.startsWith(ADMIN_NAV_ITEM.href) ? "page" : undefined}
+                    className={navButtonClass}
                   >
                     <Link href={ADMIN_NAV_ITEM.href}>
                       <ADMIN_NAV_ITEM.icon />
@@ -139,13 +156,21 @@ export function AppSidebar({ user, isAdmin = false }: { user: SidebarUser | null
           </SidebarGroup>
         ) : null}
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="border-sidebar-border border-t p-3">
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <SidebarMenuButton tooltip={user?.displayName ?? "Membre"} className="data-[state=open]:bg-sidebar-accent">
-                  <Avatar name={user?.displayName ?? "Membre"} src={user?.avatarUrl ?? null} size="md" className="size-7 text-xs" />
+                <SidebarMenuButton
+                  tooltip={user?.displayName ?? "Membre"}
+                  className="data-[state=open]:bg-sidebar-accent min-h-13 gap-2.5 rounded-md px-2 py-1.5"
+                >
+                  <Avatar
+                    name={user?.displayName ?? "Membre"}
+                    src={user?.avatarUrl ?? null}
+                    size="md"
+                    className="size-10 text-sm group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:text-xs"
+                  />
                   <span className="flex min-w-0 flex-1 flex-col text-left">
                     <span className="truncate text-sm font-medium">{user?.displayName ?? "Membre"}</span>
                     {user?.email ? (

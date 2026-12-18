@@ -8,7 +8,7 @@ export function SiteHeader() {
     <header className="border-border bg-background/80 sticky top-0 z-30 border-b backdrop-blur">
       <div className="max-w-wide mx-auto flex h-14 w-full items-center justify-between gap-4 px-4">
         <Link href="/" className="text-foreground text-base font-semibold tracking-tight">
-          Réseau
+          Clink
         </Link>
         <div className="flex items-center gap-1">
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">

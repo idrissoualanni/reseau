@@ -23,10 +23,10 @@
 3. Sortie : dropdown utilisateur → « Mon profil » ou « Se déconnecter » (retour au `/sign-in`).
 
 ## Contenu et hiérarchie
-1. **En-tête** : logo « Réseau » (lien `/`) + toggle de thème.
-2. **Navigation** (groupe) : Projets `/` · Posts `/posts` · Recherche `/search` ·
-   Mon profil `/me/profile`.
-3. **Pied** : dropdown utilisateur (avatar + nom + chevron) → Mon profil, Déconnexion.
+1. **En-tête** : marque Clink (icône lien dans un carré primaire + nom, lien `/`) + bouton de repli.
+2. **Navigation** (groupes) : **Explorer** — Actualités `/`, Projets `/projects`, Messages `/messages`, Espaces `/spaces`, Recherche `/search` ; **Mon espace** — Mes projets `/me/projects`, Mes posts `/me/posts`, Mon profil `/me/profile`.
+3. **Pied** : dropdown utilisateur (avatar + nom + email + chevron) → Mon profil, Paramètres, Se déconnecter.
+4. **Barre mobile** : menu (drawer), marque Clink, toggle de thème.
 
 ## États
 | État | Ce que voit l'utilisateur |
@@ -40,7 +40,7 @@
 
 ## Mobile (360 px) puis desktop
 - Mobile : pas de rail ; drawer plein écran/`Sheet`, déclenché par `SidebarTrigger` en
-  haut à gauche (barre 48 px). Zones tactiles ≥ 44 px.
+  haut à gauche (barre 56 px avec marque Clink et toggle de thème). Zones tactiles ≥ 44 px.
 - Desktop : rail 1 px sur le bord droit du sidebar, bouton flèche/chevron pour replier.
 
 ## Accessibilité
@@ -62,12 +62,13 @@
 espace 4/8/16/24 · police Inter/system-ui.
 
 ## Textes (français)
-- Items : Projets / Posts / Recherche / Mon profil.
-- Dropdown : « Mon profil », « Se déconnecter ».
+- Groupes : Explorer / Mon espace.
+- Items : Actualités / Projets / Messages / Espaces / Recherche / Mes projets / Mes posts / Mon profil.
+- Dropdown : « Mon profil », « Paramètres », « Se déconnecter ».
 - Alt avatar : `Avatar de {nom}`.
 
 ## Critères d'acceptation
-1. Le lien **Posts** est visible et mène à `/posts`.
+1. Le lien **Actualités** est visible et mène à `/`.
 2. Le rail replie/déplie le sidebar desktop ; le drawer mobile fonctionne.
 3. Le dropdown montre nom + email réels et permet profil/déconnexion.
 4. Aucune top bar sur `sign-in` / `sign-up` (régression interdite).

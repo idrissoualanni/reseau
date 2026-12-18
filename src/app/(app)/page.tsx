@@ -1,116 +1,76 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { MessageSquare, Plus } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { getOwnProfile } from "@/lib/profile";
-import { loadProjectsFeed } from "@/lib/feed";
+import { loadPostsFeed } from "@/lib/posts-feed";
+import { getPublicUrl } from "@/lib/storage";
 import { PageShell } from "@/components/page-shell";
+import { Avatar } from "@/components/avatar";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { ProjectFeed } from "@/components/projects/project-feed";
+import { PostFeed } from "@/components/posts/post-feed";
 import { EmptyState } from "@/components/empty-state";
-import { ArrowRight, Plus, Search, Sparkles, X } from "lucide-react";
-import Link from "next/link";
 
-// Fil des projets (F07) : page d'accueil accessible aux membres connectés.
-// Affiche uniquement les projets publiés (plus récents d'abord). Filtre
-// facultatif par compétence via `?skill=`. « Voir plus » côté client.
-// La session (cookies) est lue à chaque requête : on autorise explicitement
-// une route bloquante plutôt qu'un prerender partiel (cacheComponents).
+// Fil d'actualité (F11) : page d'accueil des membres connectés. Tous les posts
+// publiés y sont regroupés ; la session est lue à chaque requête (route bloquante).
 export const instant = false;
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ skill?: string }>;
-}) {
+export default async function HomePage() {
   const session = await requireSession();
   const profile = await getOwnProfile(session.user.id);
   if (!profile) redirect("/onboarding/profile");
 
-  const { skill } = await searchParams;
-  const skillSlug = skill?.trim() || undefined;
-
-  const feed = await loadProjectsFeed(
+  const feed = await loadPostsFeed(
     { userId: session.user.id, profileId: profile.id },
-    { limit: 20, skillSlug },
+    { limit: 20 },
   );
 
+  const avatarUrl = profile.avatarKey ? getPublicUrl(profile.avatarKey) : null;
+  const firstName = profile.displayName.trim().split(/\s+/)[0] ?? profile.displayName;
+
   return (
-    <PageShell width="feed" className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <PageShell width="feed" className="space-y-5">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Projets</h1>
-          <p className="text-muted-foreground text-sm">
-            Découvre les projets publiés pour repérer des profils inspirants.
+          <h1 className="text-[1.75rem] leading-9 font-bold tracking-tight">Actualités</h1>
+          <p className="text-muted-foreground mt-1 text-sm leading-5">
+            Tout ce que publie la communauté, au fil du temps.
           </p>
         </div>
-        <Button
-          asChild
-          size="icon"
-          aria-label="Créer un projet"
-          title="Créer un projet"
-        >
-          <Link href="/me/projects/new">
+        <Button asChild aria-label="Publier un post" title="Publier un post" className="flex-none">
+          <Link href="/posts/new">
             <Plus aria-hidden="true" />
+            <span className="hidden sm:inline">Publier un post</span>
           </Link>
         </Button>
       </div>
 
-      <form method="get" role="search" className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full max-w-sm">
-          <Label htmlFor="skill" className="sr-only">
-            Filtrer par compétence
-          </Label>
-          <Search
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <Input
-            id="skill"
-            name="skill"
-            placeholder="Filtrer par compétence (ex. react)"
-            defaultValue={skillSlug ?? ""}
-            autoComplete="off"
-            className="pr-12 pl-9"
-          />
-          <Button
-            type="submit"
-            variant="ghost"
-            size="icon"
-            className="text-muted-foreground absolute top-0 right-0 rounded-l-none"
-            aria-label="Filtrer par compétence"
-            title="Filtrer"
-          >
-            <ArrowRight aria-hidden="true" />
-          </Button>
-        </div>
-        {skillSlug ? (
-          <Badge variant="secondary" className="gap-1 py-1 pr-1 pl-3">
-            <span className="text-xs">Compétence : {skillSlug}</span>
-            <Link
-              href="/"
-              aria-label="Retirer le filtre"
-              className="hover:bg-background focus-visible:ring-ring rounded-full p-1 outline-none focus-visible:ring-2"
-            >
-              <X className="size-3" aria-hidden="true" />
-            </Link>
-          </Badge>
-        ) : null}
-      </form>
+      <Link
+        href="/posts/new"
+        aria-label={`Quoi de neuf, ${firstName} ? Créer un post`}
+        className="border-border bg-card shadow-card hover:shadow-popover focus-visible:ring-ring flex items-center gap-3 rounded-lg border p-3 pl-4 outline-none transition-shadow focus-visible:ring-2"
+      >
+        <Avatar name={profile.displayName} src={avatarUrl} size="md" />
+        <span className="min-w-0 flex-1">
+          <span className="text-foreground block truncate text-sm font-medium">
+            Quoi de neuf, {firstName}&nbsp;?
+          </span>
+          <span className="text-muted-foreground mt-0.5 block text-xs">Photo, texte…</span>
+        </span>
+      </Link>
 
       {feed.edges.length === 0 ? (
         <EmptyState
-          icon={Sparkles}
-          title="Aucun projet publié"
-          description="Crée le premier projet pour prouver ce que tu sais faire."
+          icon={MessageSquare}
+          title="Aucun post pour l'instant."
+          description="Publie le premier pour lancer la discussion."
           action={
             <Button asChild>
-              <Link href="/me/projects/new">Créer un projet</Link>
+              <Link href="/posts/new">Publier le premier post</Link>
             </Button>
           }
         />
       ) : (
-        <ProjectFeed initialPage={feed} skillSlug={skillSlug} />
+        <PostFeed initialPage={feed} />
       )}
     </PageShell>
   );

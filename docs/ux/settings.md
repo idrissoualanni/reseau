@@ -61,7 +61,7 @@
 ## Textes (français)
 
 - Titre : **Paramètres**.
-- Sous-titre : « Personnalise l'apparence de Réseau sur cet appareil. »
+- Sous-titre : « Personnalise l'apparence de Clink sur cet appareil. »
 - Section : **Apparence** — « Le choix est enregistré dans ce navigateur. »
 - Options : **Clair** / « Fond clair, texte foncé. » · **Sombre** / « Fond sombre, texte
   clair. » · **Système** / « Suit le réglage de l'appareil. »
