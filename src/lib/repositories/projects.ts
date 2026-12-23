@@ -585,6 +585,31 @@ export async function countProjectCommentsForProjects(
   return new Map(rows.map((row) => [row.projectId, Number(row.count)]));
 }
 
+export async function countPublishedProjectsByAuthor(authorId: string): Promise<number> {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(projects)
+    .where(and(eq(projects.authorId, authorId), eq(projects.status, "published")));
+  return row?.count ?? 0;
+}
+
+export async function countProjectFollowersByAuthor(authorId: string): Promise<number> {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(projectFollowers)
+    .innerJoin(projects, eq(projectFollowers.projectId, projects.id))
+    .where(eq(projects.authorId, authorId));
+  return row?.count ?? 0;
+}
+
+export async function countProjectFollowsByProfile(profileId: string): Promise<number> {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(projectFollowers)
+    .where(eq(projectFollowers.profileId, profileId));
+  return row?.count ?? 0;
+}
+
 export async function countProjectFollowersForProjects(
   projectIds: string[],
 ): Promise<Map<string, number>> {

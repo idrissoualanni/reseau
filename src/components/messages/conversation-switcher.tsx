@@ -51,7 +51,7 @@ export function ConversationSwitcher({
               : "Choisir un contact"
           }
           aria-haspopup="dialog"
-          className="hover:bg-muted/70 flex min-w-0 max-w-full flex-1 items-center gap-3 rounded-[14px] px-2 py-1.5 text-left transition-colors duration-[180ms] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:max-w-md"
+          className="hover:bg-secondary focus-visible:ring-ring flex min-h-11 min-w-0 max-w-full flex-1 items-center gap-3 rounded-lg px-2.5 py-1.5 text-left transition-colors duration-[180ms] ease-out outline-none focus-visible:ring-2 sm:max-w-md"
         >
           {other ? (
             <Avatar name={other.displayName} src={other.avatarUrl} size="md" className="size-9" />
@@ -66,13 +66,13 @@ export function ConversationSwitcher({
                 {other ? other.displayName : "Choisir un contact"}
               </span>
               {requests.incoming.length > 0 ? (
-                <span className="bg-primary text-primary-foreground inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold">
+                <span className="bg-primary text-primary-foreground inline-flex min-w-4 items-center justify-center rounded-full px-1 text-xs font-semibold">
                   {requests.incoming.length}
                   <span className="sr-only"> demande(s) de contact en attente</span>
                 </span>
               ) : null}
             </span>
-            <span className="text-muted-foreground block truncate text-[11px]">
+            <span className="text-muted-foreground block truncate text-xs">
               {other
                 ? `@${other.username}`
                 : conversations.length === 0
@@ -91,7 +91,7 @@ export function ConversationSwitcher({
       >
         <div className="flex items-center justify-between px-3 pt-3 pb-1">
           <p className="text-sm font-semibold">Contacts</p>
-          <span className="text-muted-foreground inline-flex items-center gap-1 text-[11px]">
+          <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
             <Lock className="size-3" aria-hidden="true" />
             E2E
           </span>
@@ -101,11 +101,11 @@ export function ConversationSwitcher({
           {requests.incoming.length > 0 ? (
             <section
               aria-label="Demandes de contact"
-              className="shrink-0 border-b bg-[#F6F8FC] p-2 dark:bg-muted/40"
+              className="border-border bg-secondary/60 shrink-0 border-b p-2"
             >
-              <p className="text-muted-foreground flex items-center gap-2 px-1 pb-1.5 text-[11px] font-semibold tracking-wide uppercase">
+              <p className="text-muted-foreground flex items-center gap-2 px-1 pb-1.5 text-xs font-semibold tracking-wide uppercase">
                 Demandes de contact
-                <span className="bg-primary text-primary-foreground inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[10px]">
+                <span className="bg-primary text-primary-foreground inline-flex min-w-4 items-center justify-center rounded-full px-1 text-xs">
                   {requests.incoming.length}
                 </span>
               </p>
@@ -115,7 +115,7 @@ export function ConversationSwitcher({
                   return (
                     <li
                       key={contactRequest.id}
-                      className="bg-background flex items-center gap-2 rounded-[12px] px-2 py-1.5"
+                      className="bg-card border-border flex items-center gap-2 rounded-lg border px-2.5 py-2"
                     >
                       <Avatar
                         name={contactRequest.profile.displayName}
@@ -127,13 +127,13 @@ export function ConversationSwitcher({
                         <span className="block truncate text-sm font-medium">
                           {contactRequest.profile.displayName}
                         </span>
-                        <span className="text-muted-foreground block truncate text-[11px]">
+                        <span className="text-muted-foreground block truncate text-xs">
                           @{contactRequest.profile.username} · souhaite te contacter
                         </span>
                       </span>
                       <Button
                         type="button"
-                        size="icon-sm"
+                        size="icon"
                         onClick={() => onAcceptRequest(contactRequest.id)}
                         disabled={busy}
                         aria-label={`Accepter la demande de ${contactRequest.profile.displayName}`}
@@ -143,7 +143,7 @@ export function ConversationSwitcher({
                       </Button>
                       <Button
                         type="button"
-                        size="icon-sm"
+                        size="icon"
                         variant="ghost"
                         onClick={() => onDeclineRequest(contactRequest.id)}
                         disabled={busy}
@@ -174,7 +174,7 @@ export function ConversationSwitcher({
           </div>
 
           {requests.outgoing.length > 0 ? (
-            <div className="text-muted-foreground shrink-0 border-t px-3 py-2 text-[11px]">
+            <div className="text-muted-foreground border-border shrink-0 border-t px-3 py-2 text-xs">
               {"En attente d'acceptation : "}
               {requests.outgoing.map((item) => item.profile.displayName).join(", ")}
             </div>

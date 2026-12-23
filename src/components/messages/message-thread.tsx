@@ -658,7 +658,7 @@ function ThreadView({
   return (
     <div className="flex h-full min-h-0 flex-col">
       {liveError ? (
-        <div className="border-b bg-background px-4 py-2 text-xs text-foreground dark:bg-muted">
+        <div className="border-border bg-secondary/60 text-muted-foreground border-b px-4 py-2 text-xs">
           Temps réel indisponible : {liveError}. Les messages restent consultables.
         </div>
       ) : null}
@@ -679,13 +679,13 @@ function ThreadView({
             <Skeleton className="h-12 w-1/2" />
           </div>
         ) : display.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-            <span className="bg-secondary flex size-14 items-center justify-center rounded-full">
-              <MessageSquare className="text-muted-foreground size-6" />
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+            <span className="bg-secondary text-primary ring-border flex size-14 items-center justify-center rounded-xl ring-1">
+              <MessageSquare className="size-6" aria-hidden="true" />
             </span>
-            <div>
-              <p className="font-medium">Aucun message</p>
-              <p className="text-muted-foreground text-sm">
+            <div className="space-y-1">
+              <p className="text-base font-semibold">Aucun message</p>
+              <p className="text-muted-foreground max-w-xs text-sm">
                 Écris le premier message à {other.displayName}.
               </p>
             </div>
@@ -876,7 +876,7 @@ function ThreadView({
             placeholder={`Écrire à ${other.displayName}…`}
             maxLength={MAX_MESSAGE_LENGTH}
             rows={1}
-            className="max-h-32 min-h-10 resize-none rounded-[14px] py-2"
+            className="max-h-32 min-h-11 resize-none rounded-lg py-2.5"
             aria-label="Message"
           />
           <Button
@@ -891,7 +891,7 @@ function ThreadView({
             aria-label="Insérer un emoji"
             aria-haspopup="dialog"
             aria-expanded={composePicker}
-            className="shrink-0 rounded-[14px]"
+            className="shrink-0 rounded-lg"
           >
             <Smile />
           </Button>
@@ -900,13 +900,13 @@ function ThreadView({
             size="icon"
             disabled={sending || text.trim().length === 0}
             aria-label="Envoyer le message"
-            className="shrink-0 rounded-[14px]"
+            className="shrink-0 rounded-lg"
           >
             {sending ? <Loader2 className="animate-spin" /> : <Send />}
           </Button>
         </form>
-        <p className="text-muted-foreground mt-1 flex items-center gap-1 text-[10px]">
-          <Lock className="size-2.5" />
+        <p className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
+          <Lock className="size-3" aria-hidden="true" />
           Chiffré sur cet appareil · Entrée pour envoyer · Maj+Entrée pour un saut de ligne
           {liveStatus === "connecting" ? " · connexion…" : ""}
         </p>
@@ -948,7 +948,7 @@ function PresenceLive({ sealed }: { sealed: SealedLiveQuery<LivePresenceRow> }) 
         aria-hidden="true"
         className={cn(
           "size-1.5 rounded-full",
-          online ? "bg-[#2E9E5B]" : "bg-muted-foreground/40",
+          online ? "bg-success-strong" : "bg-muted-foreground/40",
         )}
       />
       {now === null ? "…" : presenceLabel(row?.last_seen_at, now)}
@@ -972,7 +972,7 @@ function TypingLive({ sealed, name }: { sealed: SealedLiveQuery<LiveTypingRow>; 
   const now = useNow(1_500);
   const active = now !== null && (data ?? []).some((row) => isTyping(row.updated_at, now));
   return (
-    <p aria-live="polite" className="text-muted-foreground h-4 truncate text-[11px]">
+    <p aria-live="polite" className="text-muted-foreground h-5 truncate text-xs">
       {active ? `${name} écrit…` : ""}
     </p>
   );
@@ -988,13 +988,13 @@ function ThreadState({
   description: string;
 }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-      <span className="bg-secondary flex size-14 items-center justify-center rounded-full">
+    <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+      <span className="bg-secondary text-primary ring-border flex size-14 items-center justify-center rounded-xl ring-1">
         {icon}
       </span>
-      <div>
-        <p className="font-medium">{title}</p>
-        <p className="text-muted-foreground mt-1 max-w-sm text-sm">{description}</p>
+      <div className="space-y-1">
+        <p className="text-base font-semibold">{title}</p>
+        <p className="text-muted-foreground mt-1 max-w-sm text-sm leading-5">{description}</p>
       </div>
     </div>
   );
@@ -1002,13 +1002,13 @@ function ThreadState({
 
 export function ThreadPlaceholder() {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-      <span className="bg-secondary flex size-14 items-center justify-center rounded-full">
-        <ShieldCheck className="text-muted-foreground size-6" />
+    <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+      <span className="bg-secondary text-primary ring-border flex size-14 items-center justify-center rounded-xl ring-1">
+        <ShieldCheck className="size-6" aria-hidden="true" />
       </span>
-      <div>
-        <p className="font-medium">Choisis un contact</p>
-        <p className="text-muted-foreground mt-1 text-sm">
+      <div className="space-y-1">
+        <p className="text-base font-semibold">Choisis un contact</p>
+        <p className="text-muted-foreground mt-1 max-w-sm text-sm leading-5">
           Les messages sont chiffrés de bout en bout. Seuls les participants peuvent les lire.
         </p>
       </div>

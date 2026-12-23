@@ -6,7 +6,7 @@ import { z } from "zod";
 import { requireSession } from "@/lib/auth";
 import { AppError } from "@/lib/errors";
 import { getOwnProfile } from "@/lib/profile";
-import { loadProjectsFeed, type FeedPage } from "@/lib/feed";
+import { loadProjectsCatalogFeed, loadProjectsFeed, type FeedPage } from "@/lib/feed";
 import {
   createProject,
   deleteProject,
@@ -17,9 +17,11 @@ import {
 } from "@/lib/projects";
 import {
   createProjectSchema,
+  listProjectsQuerySchema,
   projectIdSchema,
   updateProjectSchema,
 } from "@/lib/validation/project";
+import type { ProjectType } from "@/lib/types";
 
 // Actions serveur des projets (F05/F06). L'identité vient de la session ; le
 // profil est chargé ici, une seule fois par action.
@@ -193,6 +195,40 @@ const feedCursorSchema = z.object({
   after: z.string().optional(),
   skillSlug: z.string().optional(),
 });
+
+// Catalogue F18 : filtres validés côté serveur, hydrate auteurs/compétences
+// par lots. Retourne une page vide si les filtres sont invalides.
+export type ProjectCatalogFilters = {
+  search?: string;
+  skillSlugs?: string[];
+  projectTypes?: ProjectType[];
+  authorUsername?: string;
+};
+
+export async function loadProjectsCatalogPage(input: {
+  after?: string;
+  filters?: ProjectCatalogFilters;
+}): Promise<FeedPage> {
+  const parsed = listProjectsQuerySchema.safeParse({
+    first: 20,
+    after: input.after,
+    search: input.filters?.search?.trim() || undefined,
+    skillSlugs: input.filters?.skillSlugs?.length ? input.filters.skillSlugs : undefined,
+    projectTypes: input.filters?.projectTypes?.length ? input.filters.projectTypes : undefined,
+    authorUsername: input.filters?.authorUsername?.trim().toLowerCase() || undefined,
+  });
+  if (!parsed.success) return { edges: [], hasNextPage: false, endCursor: null };
+
+  const session = await requireSession();
+  const profile = await getOwnProfile(session.user.id);
+  if (!profile) redirect("/onboarding/profile");
+
+  const { first, ...options } = parsed.data;
+  return loadProjectsCatalogFeed(
+    { userId: session.user.id, profileId: profile.id },
+    { limit: first, ...options },
+  );
+}
 
 // « Voir plus » du fil (F07) : renvoie la page suivante, sérialisée (dates en
 // ISO), avec les auteurs et compétences préchargés par lots — aucune clé ni

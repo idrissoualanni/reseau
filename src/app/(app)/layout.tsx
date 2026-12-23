@@ -1,6 +1,5 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Link2 } from "lucide-react";
 import { AppSidebar, type SidebarUser } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -32,6 +31,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         displayName: profile.displayName,
         avatarUrl: profile.avatarKey ? getPublicUrl(profile.avatarKey) : null,
         email: session?.user?.email,
+        fieldOfStudy: profile.fieldOfStudy,
       }
     : null;
 
@@ -39,17 +39,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <SidebarProvider>
       <AppSidebar user={user} isAdmin={isAdmin} />
       <SidebarInset>
-        <div className="border-border bg-background/85 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 backdrop-blur md:hidden">
+        <div className="border-border bg-background sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 md:hidden">
           <SidebarTrigger className="size-11" />
           <Link
             href="/"
             aria-label="Clink, accueil"
-            className="focus-visible:ring-ring inline-flex items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring inline-flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2"
           >
-            <span className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-sm">
-              <Link2 className="size-4" aria-hidden="true" />
+            <span className="bg-primary text-primary-foreground grid size-9 place-items-center rounded-xl text-xl font-black">
+              C
             </span>
-            <span className="text-foreground text-lg font-bold tracking-tight">Clink</span>
+            <span className="text-foreground text-xl font-bold tracking-tight">Clink</span>
           </Link>
           <div className="ml-auto">
             <ThemeToggle />

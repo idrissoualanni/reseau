@@ -72,12 +72,12 @@ export function ConversationList({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Rechercher un contact"
-          className="bg-muted/60 h-9 rounded-[10px] border-0 pl-9 shadow-none"
+          className="bg-secondary h-11 rounded-lg border-0 pl-9 shadow-none"
           aria-label="Rechercher un contact"
         />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+      <div className="border-border/70 min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
         {loading && conversations.length === 0 ? (
           <div className="space-y-3 p-2">
             {[0, 1, 2, 3].map((index) => (
@@ -111,8 +111,8 @@ export function ConversationList({
                     onClick={() => onSelect(conversation.id)}
                     aria-current={active ? "true" : undefined}
                     className={cn(
-                      "hover:bg-muted/70 flex w-full items-center gap-3 rounded-[12px] px-2.5 py-2 text-left transition-colors duration-[180ms] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                      active && "bg-muted",
+                      "hover:bg-secondary focus-visible:ring-ring flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-left transition-colors duration-[180ms] ease-out outline-none focus-visible:ring-2",
+                      active && "bg-secondary",
                     )}
                   >
                     <Avatar
@@ -123,10 +123,15 @@ export function ConversationList({
                     />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-sm font-medium">
+                        <span
+                          className={cn(
+                            "truncate text-sm font-medium",
+                            active && "text-primary font-semibold",
+                          )}
+                        >
                           {other.displayName}
                         </span>
-                        <span className="text-muted-foreground shrink-0 text-[11px]">
+                        <span className="text-muted-foreground shrink-0 text-xs">
                           {relativeTime(conversation.lastMessageAt)}
                         </span>
                       </span>
@@ -146,7 +151,7 @@ export function ConversationList({
                       </span>
                     </span>
                     {conversation.unreadCount > 0 ? (
-                      <span className="bg-primary text-primary-foreground inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold">
+                      <span className="bg-primary text-primary-foreground inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold">
                         {conversation.unreadCount > 99 ? "99+" : conversation.unreadCount}
                       </span>
                     ) : null}
@@ -165,7 +170,7 @@ export function MessagesEmptyLink() {
   return (
     <Link
       href="/search"
-      className="text-primary text-sm underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 rounded-sm outline-none"
+      className="text-primary focus-visible:ring-ring inline-flex min-h-11 items-center rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2"
     >
       Trouver un profil
     </Link>

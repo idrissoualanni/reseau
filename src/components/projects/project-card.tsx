@@ -43,107 +43,99 @@ function Count({
   );
 }
 
-// Carte d'un projet publié (F07/F08) : visuel plein cadre, texte en
-// surimpression, puis auteurs, compteurs et compétences. Statique : aucune
-// interaction locale (les actions vivent sur la page projet).
+// Carte d'un projet publié (F07/F18) : visuel en tête, titre lisible sans
+// surimpression, auteur, compteurs et compétences. Toute la carte reste
+// atteignable au clavier via le lien principal.
 export function ProjectCard({ project, skills, author }: ProjectCardProps) {
   const hasImage = project.imageUrls.length > 0;
 
   return (
-    <Card className="overflow-hidden">
+    <Card
+      data-testid="project-card"
+      className="group border-border bg-card shadow-card hover:shadow-popover focus-within:border-primary/40 gap-0 overflow-hidden rounded-lg py-0 transition-[box-shadow,border-color] duration-[180ms] ease-out"
+    >
       {hasImage ? (
-        <div className="relative">
-          <ImageGallery
-            images={project.imageUrls}
-            href={`/projects/${project.id}`}
-            alt={`Aperçu de ${project.title}`}
-            className="rounded-none"
-            imageClassName="aspect-[16/9] max-h-none"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
-          />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-            <p className="text-lg leading-tight font-semibold text-white">
-              {project.title}
-            </p>
-            <p className="mt-1 line-clamp-2 text-sm text-white/85">
-              {project.excerpt}
-            </p>
-          </div>
-        </div>
+        <ImageGallery
+          images={project.imageUrls}
+          href={`/projects/${project.id}`}
+          alt={`Aperçu de ${project.title}`}
+          className="rounded-none"
+          imageClassName="aspect-[16/9] max-h-60"
+        />
       ) : (
-        <div
-          aria-hidden="true"
-          className="bg-muted flex aspect-[16/9] w-full items-center justify-center"
+        <Link
+          href={`/projects/${project.id}`}
+          aria-label={`Ouvrir ${project.title}`}
+          className="bg-secondary focus-visible:ring-ring flex aspect-[16/9] max-h-60 w-full items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset"
         >
-          <ImageIcon className="text-muted-foreground/40 size-8" />
-        </div>
+          <ImageIcon className="text-primary/50 size-8" aria-hidden="true" />
+        </Link>
       )}
 
-      <CardContent className="space-y-3 p-4">
-        {!hasImage ? (
-          <div className="space-y-1">
+      <CardContent className="flex flex-1 flex-col gap-3 p-4">
+        <div className="space-y-1">
+          <h2 className="text-base leading-snug font-semibold tracking-tight">
             <Link
               href={`/projects/${project.id}`}
-              className="hover:underline focus-visible:ring-ring inline-block rounded-sm text-base font-semibold outline-none focus-visible:ring-2"
+              className="hover:text-primary focus-visible:ring-ring line-clamp-2 rounded-sm outline-none transition-colors focus-visible:ring-2"
             >
               {project.title}
             </Link>
-            <p className="text-muted-foreground line-clamp-2 text-sm">
-              {project.excerpt}
-            </p>
+          </h2>
+          <p className="text-muted-foreground line-clamp-2 text-sm leading-5">
+            {project.excerpt}
+          </p>
+        </div>
+
+        <div className="mt-auto space-y-3">
+          <div className="flex items-center gap-2">
+            {author ? (
+              <Link
+                href={`/u/${author.username}`}
+                className="hover:text-foreground focus-visible:ring-ring inline-flex min-w-0 items-center gap-2 rounded-sm text-muted-foreground outline-none transition-colors focus-visible:ring-2"
+              >
+                <Avatar
+                  name={author.displayName}
+                  src={author.avatarUrl}
+                  size="md"
+                  className="size-6 text-xs"
+                />
+                <span className="truncate text-sm">{author.displayName}</span>
+              </Link>
+            ) : (
+              <span className="text-muted-foreground text-sm">Membre</span>
+            )}
+            {project.publishedAt ? (
+              <time
+                dateTime={project.publishedAt}
+                className="text-muted-foreground ml-auto text-xs"
+              >
+                {formatDate(project.publishedAt)}
+              </time>
+            ) : null}
           </div>
-        ) : null}
 
-        <div className="flex items-center gap-2">
-          {author ? (
-            <Link
-              href={`/u/${author.username}`}
-              className="hover:underline focus-visible:ring-ring inline-flex items-center gap-2 rounded-sm outline-none focus-visible:ring-2"
-            >
-              <Avatar
-                name={author.displayName}
-                src={author.avatarUrl}
-                size="md"
-                className="size-6 text-xs"
-              />
-              <span className="text-muted-foreground text-sm">
-                {author.displayName}
-              </span>
-            </Link>
-          ) : (
-            <span className="text-muted-foreground text-sm">Membre</span>
-          )}
-          {project.publishedAt ? (
-            <time
-              dateTime={project.publishedAt}
-              className="text-muted-foreground/70 ml-auto text-xs"
-            >
-              {formatDate(project.publishedAt)}
-            </time>
-          ) : null}
-        </div>
+          <div className="text-muted-foreground border-border/70 flex items-center gap-4 border-t pt-3 text-xs">
+            <Count icon={Heart} value={project.reactionCount} label="réactions" />
+            <Count
+              icon={MessageCircle}
+              value={project.commentCount}
+              label="commentaires"
+            />
+            <Count icon={Users} value={project.followerCount} label="abonnés" />
+          </div>
 
-        <div className="text-muted-foreground border-border/60 flex items-center gap-4 border-t pt-3 text-xs">
-          <Count icon={Heart} value={project.reactionCount} label="réactions" />
-          <Count
-            icon={MessageCircle}
-            value={project.commentCount}
-            label="commentaires"
-          />
-          <Count icon={Users} value={project.followerCount} label="abonnés" />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {skills.slice(0, MAX_SKILLS_SHOWN).map((skill) => (
-            <SkillBadge key={skill.id} skill={skill} />
-          ))}
-          {skills.length > MAX_SKILLS_SHOWN ? (
-            <span className="text-muted-foreground text-xs">
-              +{skills.length - MAX_SKILLS_SHOWN}
-            </span>
+          {skills.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {skills.slice(0, MAX_SKILLS_SHOWN).map((skill) => (
+                <SkillBadge key={skill.id} skill={skill} />
+              ))}
+              {skills.length > MAX_SKILLS_SHOWN ? (
+                <span className="text-muted-foreground text-xs">
+                  +{skills.length - MAX_SKILLS_SHOWN}
+                </span>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </CardContent>

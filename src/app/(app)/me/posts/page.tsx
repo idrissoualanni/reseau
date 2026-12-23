@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { PenLine, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { getOwnProfile } from "@/lib/profile";
 import { listOwnPosts } from "@/lib/posts";
 import { galleryUrls, getPublicUrl } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/page-shell";
+import { PageHeader } from "@/components/page-header";
 import { MyPostsList } from "@/components/posts/my-posts-list";
 import type { OwnPostSummary } from "@/lib/actions/posts";
 
@@ -35,23 +36,19 @@ export default async function MyPostsPage() {
 
   return (
     <PageShell>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
-            <PenLine className="size-6" aria-hidden />
-            Mes posts
-          </h1>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Modifie ou supprime tes publications.
-          </p>
-        </div>
-        <Button asChild>
-          <Link href="/posts/new">
-            <Plus aria-hidden />
-            Nouveau post
-          </Link>
-        </Button>
-      </div>
+      <PageHeader
+        title="Mes posts"
+        description="Modifie ou supprime tes publications."
+        className="mb-6"
+        actions={
+          <Button asChild>
+            <Link href="/posts/new">
+              <Plus aria-hidden />
+              Nouveau post
+            </Link>
+          </Button>
+        }
+      />
 
       <MyPostsList
         initialPosts={posts}

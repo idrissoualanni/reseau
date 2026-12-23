@@ -31,7 +31,7 @@ Le bloc de tokens complet, prêt à copier, vit dans `DESIGN.md` §14 et dans
 ## 3. Composants
 
 - Primitifs : `src/components/ui/**` (shadcn/ui, `new-york`, base `neutral`, lucide).
-- Maison : `PageShell`, `EmptyState`, `ErrorState`, `FormField`, `TextareaField`,
+- Maison : `PageShell`, `PageHeader`, `EmptyState`, `ErrorState`, `FormField`, `TextareaField`,
   `UsernameField`, `Avatar`, `SkillBadge`, `SkillsField`, `ProjectCard`, `PostCard`,
   `ImageUploader`, `GalleryUploader`, `ImageGallery`.
 - Inventaire, variantes et états : `DESIGN.md` §6.
@@ -65,6 +65,44 @@ Le bloc de tokens complet, prêt à copier, vit dans `DESIGN.md` §14 et dans
 - Couleurs en dur purgées de `message-thread.tsx` ; `bubble.tsx` dérive déjà du primaire.
 - Agents `designer`/`frontend` et rules `design-ui`/`frontend-ux` mis à jour
   (chemins `src/**` corrigés, `DESIGN.md` en tête de lecture).
+
+### Lot 4 — refonte UX/UI (2026-12-22)
+- `PageHeader` ajouté (eyebrow, `h1` unique, description, actions) et documenté `DESIGN.md` §6.
+- `EmptyState`/`ErrorState` refondus : tuile d'icône tokenisée, hiérarchie titre/description,
+  cause explicite et action « Réessayer ».
+- `Sidebar` : groupes « Explorer » / « Mon espace », état actif `secondary` + barre violette
+  3 px, repli explicite, dropdown compte, top bar mobile solide (sans `backdrop-blur`).
+- `ProjectsCatalog` connecté aux vraies données (`listProjectsV15` via
+  `loadProjectsCatalogFeed` / `loadProjectsCatalogPage`) : recherche, compétences (AND, max 5),
+  types, auteur, URL partageable, pagination curseur, états vide/erreur.
+- `ProjectCard` sans surimpression ni dégradé : visuel, titre et extrait lisibles, compteurs
+  et compétences ; `ProjectFeed` conserve les filtres actifs.
+- Actualités, Mes projets, Espaces, Recherche, profils et auth alignés sur `PageHeader`,
+  cibles 44 px, `aria-current` et animations `clink-rise`/`clink-stagger` (180 ms, réduites
+  sous `prefers-reduced-motion`).
+- Messagerie : seules les classes visuelles ont changé (tokens, 44 px, textes ≥ 12 px) ;
+  chiffrement E2E et logique temps réel intacts.
+
+### Lot 5 — accueil 3 colonnes (2026-12-22)
+- Direction visuelle : sidebar blanche avec logo « C », navigation icônes + libellés,
+  profil et bouton « Se déconnecter » séparés en pied.
+- Accueil : barre de recherche en tête de colonne centrale, bannière de bienvenue violette
+  avec avatar réel, compositeur blanc à actions (« Photo », « Projet », « Espace »,
+  « Publier ») et fil de cartes blanches arrondies.
+- Colonne droite (≥ 1024 px) : « Projets tendance » et « Personnes à suivre » alimentés
+  par les vraies données (`loadProjectsCatalogFeed`, `listSuggestedProfiles`), plus un CTA
+  « Lancer ton projet ». Aucun événement ou utilisateur fictif.
+- `PostCard` : en-tête auteur 48 px, méta « temps · Actualités », texte lisible, galerie
+  arrondie, actions cœur/commentaire et lien direct vers le post.
+- `FeedProject` expose désormais `type` pour les libellés de la colonne droite.
+
+### Lot 6 — profil 3 colonnes (2026-12-23)
+- En-tête profil : couverture en dégradé de tokens, avatar superposé, identité, bio, établissement/filière et statistiques réelles (publications, projets, abonnés aux projets, abonnements).
+- Onglets profil (Publications, Projets, À propos, Activité) avec soulignement violet et `aria-current` ; `/me/profile` ouvre Publications, `/u/[username]` garde Projets comme action principale F08.
+- Colonne droite : complétion réelle du profil, à propos, compétences et activité récente (posts, projets, espaces publics rejoins via `listSpaceMembershipsForProfile`). Aucune photo de couverture inventée ni de compteur fictif.
+- `/me/profile` et `/u/[username]` partagent `ProfileHeader`, `ProfileTabs` et les cartes profil ; les projets en brouillon restent visibles uniquement sur le hub privé.
+- Compteurs ajoutés dans les repositories : `countPostsByAuthor`, `countPublishedProjectsByAuthor`, `countProjectFollowersByAuthor`, `countProjectFollowsByProfile`.
+- Les espaces rejoints affichés sur un profil public sont limités aux espaces publics non archivés.
 
 ## 5. Reste à faire
 

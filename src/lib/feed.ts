@@ -1,6 +1,6 @@
 import { galleryUrls, getPublicUrl } from "@/lib/storage";
 import type { ViewerContext } from "@/lib/context";
-import { listProjects } from "@/lib/projects";
+import { listProjects, listProjectsV15, type ProjectConnectionPage } from "@/lib/projects";
 import { findProfileSummariesByIds } from "@/lib/repositories/profiles";
 import {
   countProjectCommentsForProjects,
@@ -9,7 +9,7 @@ import {
   listProjectSkillsForProjects,
 } from "@/lib/repositories/projects";
 import { toAuthorSummary, type AuthorSummary } from "@/lib/api/mappers/profile";
-import type { Project, Skill } from "@/lib/types";
+import type { Project, ProjectType, Skill } from "@/lib/types";
 
 // Assemblage du fil (F07) : une page de projets publiés + leurs compétences et
 // auteurs, chargés par lots (jamais de N+1). Les dates sont sérialisées en ISO
@@ -24,6 +24,7 @@ export type FeedProject = {
   imageUrls: string[];
   publishedAt: string | null;
   authorId: string;
+  type: ProjectType;
   reactionCount: number;
   commentCount: number;
   followerCount: number;
@@ -49,6 +50,15 @@ export type FeedOptions = {
   authorUsername?: string;
 };
 
+export type CatalogFeedOptions = {
+  limit: number;
+  after?: string;
+  skillSlugs?: string[];
+  projectTypes?: ProjectType[];
+  authorUsername?: string;
+  search?: string;
+};
+
 function excerptOf(body: string, max = 160): string {
   const trimmed = body.trim();
   if (trimmed.length <= max) return trimmed;
@@ -68,6 +78,7 @@ function toFeedProject(
     imageUrls: galleryUrls(project.coverKey, project.imageKeys),
     publishedAt: project.publishedAt?.toISOString() ?? null,
     authorId: project.authorId,
+    type: project.type,
     reactionCount: counts?.reactions ?? 0,
     commentCount: counts?.comments ?? 0,
     followerCount: counts?.followers ?? 0,
@@ -89,12 +100,7 @@ export function projectCountsOf(
   };
 }
 
-export async function loadProjectsFeed(
-  ctx: ViewerContext,
-  options: FeedOptions,
-): Promise<FeedPage> {
-  const page = await listProjects(ctx, options);
-
+async function hydrateProjectPage(page: ProjectConnectionPage): Promise<FeedPage> {
   const projectIds = page.edges.map((edge) => edge.node.id);
   if (projectIds.length === 0) {
     return { edges: [], hasNextPage: false, endCursor: null };
@@ -136,4 +142,19 @@ export async function loadProjectsFeed(
     hasNextPage: page.pageInfo.hasNextPage,
     endCursor: page.pageInfo.endCursor,
   };
+}
+
+export async function loadProjectsFeed(
+  ctx: ViewerContext,
+  options: FeedOptions,
+): Promise<FeedPage> {
+  return hydrateProjectPage(await listProjects(ctx, options));
+}
+
+// Catalogue F18 : filtres compétences multiples, types, auteur et recherche.
+export async function loadProjectsCatalogFeed(
+  ctx: ViewerContext,
+  options: CatalogFeedOptions,
+): Promise<FeedPage> {
+  return hydrateProjectPage(await listProjectsV15(ctx, options));
 }

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { getOwnProfile } from "@/lib/profile";
 import { PageShell } from "@/components/page-shell";
+import { PageHeader } from "@/components/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { PostComposer } from "@/components/posts/post-composer";
 
@@ -22,22 +23,23 @@ export default async function NewPostPage() {
 
   return (
     <PageShell width="feed" className="space-y-6">
-      <div className="space-y-2">
-        <Link
-          href="/"
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-sm text-sm outline-none focus-visible:ring-2"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          Retour au fil
-        </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">Nouveau post</h1>
-        <p className="text-muted-foreground text-sm">
-          Partage une activité, une découverte ou une question avec la communauté.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Fil"
+        title="Nouveau post"
+        description="Partage une activité, une découverte ou une question avec la communauté."
+        actions={
+          <Link
+            href="/"
+            className="text-muted-foreground hover:text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex h-11 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2"
+          >
+            <ArrowLeft className="size-4" aria-hidden />
+            Retour au fil
+          </Link>
+        }
+      />
 
-      <Card>
-        <CardContent className="p-4">
+      <Card className="py-0">
+        <CardContent className="p-4 sm:p-6">
           <PostComposer />
         </CardContent>
       </Card>

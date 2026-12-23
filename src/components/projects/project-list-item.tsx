@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, Pencil } from "lucide-react";
+import { CalendarDays, Loader2, Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -57,18 +57,24 @@ export function ProjectListItem({ project, skills }: ProjectListItemProps) {
   }
 
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-3 p-4 sm:p-5">
+    <Card className="border-border gap-0 py-0">
+      <CardContent className="flex flex-col gap-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <Link
-              href={`/me/projects/${project.id}/edit`}
-              className="text-foreground hover:text-primary text-base font-semibold tracking-tight underline-offset-4 hover:underline"
-            >
-              {project.title}
-            </Link>
-            <p className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
-              <span>Modifié le {formatDate(project.updatedAt)}</span>
+          <div className="min-w-0 space-y-1.5">
+            <h2 className="text-base leading-snug font-semibold tracking-tight">
+              <Link
+                href={`/me/projects/${project.id}/edit`}
+                className="hover:text-primary focus-visible:ring-ring rounded-sm underline-offset-4 outline-none transition-colors hover:underline focus-visible:ring-2"
+              >
+                {project.title}
+              </Link>
+            </h2>
+            <p className="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays className="size-3.5" aria-hidden="true" />
+                Mis à jour le {formatDate(project.updatedAt)}
+              </span>
+              <span aria-hidden="true">·</span>
               <Badge variant="secondary">{PROJECT_TYPE_LABELS[project.type]}</Badge>
             </p>
           </div>
@@ -80,7 +86,7 @@ export function ProjectListItem({ project, skills }: ProjectListItemProps) {
         </div>
 
         {skills.length > 0 ? (
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-2" aria-label="Compétences du projet">
             {skills.map((skill) => (
               <li key={skill.id}>
                 <SkillBadge skill={skill} />
@@ -95,10 +101,10 @@ export function ProjectListItem({ project, skills }: ProjectListItemProps) {
           </p>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button asChild variant="outline" size="sm">
+        <div className="border-border/70 flex flex-wrap items-center gap-2 border-t pt-4">
+          <Button asChild variant="outline" size="sm" className="min-h-11">
             <Link href={`/me/projects/${project.id}/edit`}>
-              <Pencil aria-hidden />
+              <Pencil aria-hidden="true" />
               Modifier
             </Link>
           </Button>
@@ -106,54 +112,68 @@ export function ProjectListItem({ project, skills }: ProjectListItemProps) {
             <Button
               variant="outline"
               size="sm"
+              className="min-h-11"
               onClick={() => run(unpublishProjectAction)}
               disabled={pending}
             >
-              {pending ? <Loader2 aria-hidden className="animate-spin" /> : null}
+              {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
               Dépublier
             </Button>
           ) : (
             <Button
               variant="outline"
               size="sm"
+              className="min-h-11"
               onClick={() => run(publishProjectAction)}
               disabled={pending}
             >
-              {pending ? <Loader2 aria-hidden className="animate-spin" /> : null}
+              {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
               Publier
             </Button>
           )}
-          {confirming ? (
-            <>
-              <Button
-                variant="destructive"
-                size="sm"
-                onClick={() => run(deleteProjectAction)}
-                disabled={pending}
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            {confirming ? (
+              <div
+                role="group"
+                aria-label="Confirmer la suppression"
+                className="flex flex-wrap items-center gap-2"
               >
-                {pending ? <Loader2 aria-hidden className="animate-spin" /> : null}
-                Confirmer
-              </Button>
+                <span className="text-muted-foreground text-sm">
+                  Supprimer ce projet&nbsp;?
+                </span>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() => run(deleteProjectAction)}
+                  disabled={pending}
+                >
+                  {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+                  Confirmer
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() => setConfirming(false)}
+                  disabled={pending}
+                >
+                  Annuler
+                </Button>
+              </div>
+            ) : (
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setConfirming(false)}
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive min-h-11"
+                onClick={() => setConfirming(true)}
                 disabled={pending}
+                aria-label={`Supprimer le projet ${project.title}`}
               >
-                Annuler
+                Supprimer
               </Button>
-            </>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setConfirming(true)}
-              disabled={pending}
-              aria-label={`Supprimer le projet ${project.title}`}
-            >
-              Supprimer
-            </Button>
-          )}
+            )}
+          </div>
         </div>
       </CardContent>
     </Card>

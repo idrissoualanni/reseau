@@ -1,4 +1,4 @@
-import { inArray, sql } from "drizzle-orm";
+import { desc, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { profiles, userSkills } from "@/db/schema";
 import { toConflict } from "@/lib/repositories/shared";
@@ -119,4 +119,32 @@ export async function findProfileSummariesByIds(
     })
     .from(profiles)
     .where(inArray(profiles.id, ids));
+}
+
+export type SuggestedProfileRow = {
+  id: string;
+  username: string;
+  displayName: string;
+  fieldOfStudy: string | null;
+  schoolName: string | null;
+  avatarKey: string | null;
+};
+
+export async function listSuggestedProfiles(
+  excludeProfileId: string,
+  limit: number,
+): Promise<SuggestedProfileRow[]> {
+  return db
+    .select({
+      id: profiles.id,
+      username: profiles.username,
+      displayName: profiles.displayName,
+      fieldOfStudy: profiles.fieldOfStudy,
+      schoolName: profiles.schoolName,
+      avatarKey: profiles.avatarKey,
+    })
+    .from(profiles)
+    .where(ne(profiles.id, excludeProfileId))
+    .orderBy(desc(profiles.createdAt))
+    .limit(limit);
 }

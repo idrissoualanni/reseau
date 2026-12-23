@@ -153,14 +153,17 @@ locale** : elle s'ajoute ici d'abord.
 | `Card` | standard, interactive (lien), discrète | padding 24 | repos, hover (interactive), focus |
 | `Badge` | `default`, `secondary`, `success`, `outline`, `destructive`, `ghost` | 24 px | statique ; jamais couleur seule |
 | `Avatar` | image, initiales | 24 / 32 / 40 / 64 / 96 | chargement (initiales), erreur image (initiales) |
-| `Sidebar` | déployé 256 / replié 64 / drawer mobile | — | actif, focus, replié, ouvert |
+| `Sidebar` | déployé 256 / replié 64 / drawer mobile | — | actif (fond `secondary` arrondi + texte/icône `primary` + `aria-current`), profil et déconnexion en pied, focus, repli explicite |
 | `Tabs` | — | 44 px | actif (soulignement 2 px violet), focus, disabled |
 | `DropdownMenu` | — | item 40 | ouvert, focus, disabled |
 | `Tooltip` | — | 12 px | délai 300 ms, jamais porteur d'une information vitale |
 | `Skeleton` | texte, carte, avatar | — | animation 1,6 s, dimensions identiques au contenu |
-| `EmptyState` | — | — | icône 24, titre, une phrase, une action |
-| `ErrorState` | — | — | cause, action « Réessayer » |
+| `EmptyState` | — | — | icône 24 dans tuile `secondary`, titre, une phrase, une action |
+| `ErrorState` | — | — | cause explicite, action « Réessayer » |
 | `PageShell` | fil, dense | 640 / 960 | en-tête, contenu, marges |
+| `PageHeader` | — | — | eyebrow optionnel, `h1` unique, description limitée, actions responsives |
+| `ProfileHeader` | propre, public | avatar 96 / 112 | couverture tokenisée, avatar superposé, stats réelles, actions, `h1` unique |
+| Cartes profil | complétion, à propos, compétences, activité | cibles 44 px | progression réelle, états vides, focus visible, aucune donnée fictive |
 | Sélecteur d'apparence | trois cartes-radio (Clair/Sombre/Système) | 44 px min | actif (bordure + anneau), hover, focus-visible, `aria-checked` |
 | `ProjectCard` | catalogue, profil | — | hover, focus, brouillon |
 | `PostCard` | fil, détail | — | hover, focus, actions |
@@ -428,7 +431,7 @@ Mapping shadcn : `--background` = page, `--card` = surface blanche, `--accent` =
 | Posts `/posts`, `/posts/[id]` | `docs/ux/posts.md` | Instagram, Read.cv | Flux continu sans séparateur de jour ; image 4:5 plein cadre ; aperçu de 2 commentaires ; compteurs |
 | Catalogue `/projects` | `docs/ux/projects-catalog.md` | Linear, Vercel | Filtres en barre haute ; grille 1/2/3 ; badge de type + statut |
 | Détail `/projects/[id]` | `docs/ux/project-detail.md`, `project-detail-tabs.md` | Linear, GitHub | Onglets 44 px ; galerie 16:9 ; une action primaire (suivre/commenter) |
-| Profil `/u/[username]`, `/me/profile` | `docs/ux/profile.md`, `profile-edit.md` | Read.cv, LinkedIn sobre | Preuve d'abord : projets et compétences avant la bio ; avatar 96 px |
+| Profil `/u/[username]`, `/me/profile` | `docs/ux/profile.md`, `profile-hub.md`, `profile-edit.md` | Read.cv, LinkedIn sobre | En-tête couverture + avatar superposé, statistiques réelles, onglets 44 px ; colonne droite profil ; preuve d'abord |
 | Recherche `/search` | `docs/ux/search.md` | Linear | Barre unique, résultats denses, état vide explicite |
 | Messages `/messages` | `docs/ux/messaging.md` | Signal, WhatsApp | Liste + fil ; bandeau chiffrement discret ; bulles max 75 % ; composer 44 px |
 | Admin `/admin` | `docs/ux/admin-plateforme.md` | Vercel, Linear | Densité élevée, tableaux sobres, actions destructives nommées |

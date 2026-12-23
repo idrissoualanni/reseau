@@ -49,7 +49,7 @@ export function PostLikeButton({
         variant="ghost"
         size="sm"
         className={cn(
-          "text-muted-foreground hover:bg-accent hover:text-foreground min-h-11 gap-1.5 rounded-sm px-2.5",
+          "text-muted-foreground hover:bg-secondary hover:text-foreground min-h-11 gap-1.5 rounded-lg px-3",
           hasLiked && "text-primary hover:text-primary",
         )}
         onClick={() => void handleToggle()}
@@ -60,7 +60,7 @@ export function PostLikeButton({
         {pending ? (
           <Loader2 className="size-5 animate-spin" />
         ) : (
-          <Heart className={cn("size-5", hasLiked && "fill-primary/20 text-primary")} />
+          <Heart className={cn("size-5", hasLiked && "fill-primary text-primary")} />
         )}
         <span className="text-sm font-medium tabular-nums">{likeCount}</span>
       </Button>

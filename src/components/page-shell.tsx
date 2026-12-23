@@ -14,7 +14,7 @@ export function PageShell({ children, width = "feed", className }: PageShellProp
   return (
     <div
       className={cn(
-        "mx-auto w-full px-4 py-6 md:py-8",
+        "mx-auto w-full px-4 py-6 pb-16 sm:px-6 md:py-9 lg:px-8",
         width === "feed" ? "max-w-content" : "max-w-wide",
         className,
       )}

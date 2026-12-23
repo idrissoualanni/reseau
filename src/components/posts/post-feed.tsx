@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostCard } from "@/components/posts/post-card";
 import { loadPostsPage } from "@/lib/actions/posts";
@@ -24,7 +25,7 @@ export function PostFeed({ initialPage }: { initialPage: PostFeedPage }) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="clink-stagger space-y-5">
       {page.edges.map((edge) => (
         <PostCard
           key={edge.cursor}
@@ -37,7 +38,8 @@ export function PostFeed({ initialPage }: { initialPage: PostFeedPage }) {
       {page.hasNextPage ? (
         <div className="flex justify-center pt-1">
           <Button variant="outline" onClick={handleMore} disabled={pending} className="min-h-11">
-            {pending ? "Chargement..." : "Voir plus de posts"}
+            {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
+            {pending ? "Chargement…" : "Voir plus de posts"}
           </Button>
         </div>
       ) : null}

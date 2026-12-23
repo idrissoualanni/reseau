@@ -88,6 +88,8 @@
 - [x] Posts sur le profil public et navigation « Mon profil » vers `/u/{username}`.
 - [ ] **Vérification navigateur authentifiée** des parcours ci-dessus sur le dev Render
   — **intervention utilisateur** (session réelle).
+- [ ] **Audit visuel du profil** `/me/profile` et `/u/[username]` à 360 / 768 / 1024 px
+  (onglets, complétion, activité) — **intervention utilisateur** (session réelle).
 - [x] **`0010_post_likes.sql` appliquée sur Neon dev** (2026-10-26) : table
   `post_likes` créée, contrainte `project_updates_body_check` passée à 0–5000,
   migration enregistrée dans `drizzle.__drizzle_migrations`.

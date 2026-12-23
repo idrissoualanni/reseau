@@ -10,22 +10,32 @@ type EmptyStateProps = {
   className?: string;
 };
 
-// État vide obligatoire (design system §5) : jamais d'écran blanc, on explique
-// et on propose une action quand elle existe.
+// État vide obligatoire (design system §7) : dire ce qui apparaîtrait ici,
+// pourquoi c'est vide et proposer l'action suivante, sans données fictives.
 export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        "border-border bg-card flex flex-col items-center gap-3 rounded-lg border border-dashed px-6 py-12 text-center",
+        "border-border bg-card shadow-card flex flex-col items-center gap-4 rounded-lg border px-6 py-12 text-center sm:py-14",
         className,
       )}
     >
-      {Icon ? <Icon className="text-muted-foreground size-8" aria-hidden /> : null}
-      <h2 className="text-foreground text-lg font-semibold">{title}</h2>
-      {description ? (
-        <p className="text-muted-foreground max-w-sm text-sm">{description}</p>
+      {Icon ? (
+        <span className="bg-secondary text-primary ring-border flex size-14 items-center justify-center rounded-xl ring-1">
+          <Icon className="size-6" aria-hidden />
+        </span>
       ) : null}
-      {action}
+      <div className="space-y-1.5">
+        <h2 className="text-foreground text-lg leading-6 font-semibold tracking-tight">
+          {title}
+        </h2>
+        {description ? (
+          <p className="text-muted-foreground mx-auto max-w-sm text-sm leading-5">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {action ? <div className="pt-1">{action}</div> : null}
     </div>
   );
 }

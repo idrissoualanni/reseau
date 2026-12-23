@@ -1,6 +1,6 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db/client";
-import { memberships, profiles, spaceAccessLog, spaceAccessMethods } from "@/db/schema";
+import { memberships, profiles, spaceAccessLog, spaceAccessMethods, spaces } from "@/db/schema";
 import { toConflict } from "@/lib/repositories/shared";
 import type {
   Membership,
@@ -96,6 +96,37 @@ export async function insertMembership(input: NewMembership): Promise<Membership
     // Contrainte memberships_space_profile_uq : un compte n'a qu'une appartenance par espace.
     return toConflict(error, "Tu es déjà membre de cet espace.");
   }
+}
+
+export type ProfileSpaceMembership = {
+  spaceId: string;
+  name: string;
+  slug: string;
+  joinedAt: Date;
+};
+
+export async function listSpaceMembershipsForProfile(
+  profileId: string,
+  limit = 5,
+  publicOnly = false,
+): Promise<ProfileSpaceMembership[]> {
+  const conditions: SQL[] = [eq(memberships.profileId, profileId)];
+  if (publicOnly) {
+    conditions.push(sql`${spaces.visibility} = 'public' and ${spaces.archivedAt} is null`);
+  }
+  const rows = await db
+    .select({
+      spaceId: spaces.id,
+      name: spaces.name,
+      slug: spaces.slug,
+      joinedAt: memberships.createdAt,
+    })
+    .from(memberships)
+    .innerJoin(spaces, eq(memberships.spaceId, spaces.id))
+    .where(and(...conditions))
+    .orderBy(desc(memberships.createdAt), desc(memberships.id))
+    .limit(limit);
+  return rows;
 }
 
 export async function listMembershipsForSpace(spaceId: string): Promise<SpaceMember[]> {

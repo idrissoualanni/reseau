@@ -37,23 +37,23 @@ export default async function PostDetailPage({
 
   return (
     <PageShell width="feed" className="space-y-6">
-      <Card>
-        <CardContent className="space-y-3 p-4">
+      <Card className="py-0">
+        <CardContent className="space-y-4 p-4 sm:p-6">
           <div className="flex items-center gap-2">
             {author ? (
               <Link
                 href={`/u/${author.username}`}
-                className="hover:underline focus-visible:ring-ring inline-flex items-center gap-2 rounded-sm outline-none focus-visible:ring-2"
+                className="hover:bg-secondary focus-visible:ring-ring inline-flex min-w-0 items-center gap-2.5 rounded-lg p-1 -ml-1 outline-none transition-colors focus-visible:ring-2"
               >
-                <Avatar name={author.displayName} src={author.avatarUrl} size="md" className="size-7 text-xs" />
-                <span className="text-sm font-medium">{author.displayName}</span>
+                <Avatar name={author.displayName} src={author.avatarUrl} size="sm" />
+                <span className="truncate text-sm font-semibold">{author.displayName}</span>
               </Link>
             ) : (
               <span className="text-muted-foreground text-sm">Membre</span>
             )}
             <time
               dateTime={post.createdAt.toISOString()}
-              className="text-muted-foreground/70 ml-auto text-xs"
+              className="text-muted-foreground ml-auto shrink-0 text-xs"
             >
               {new Intl.DateTimeFormat("fr-FR", {
                 day: "2-digit",
@@ -63,15 +63,15 @@ export default async function PostDetailPage({
               }).format(post.createdAt)}
             </time>
             {isOwner ? (
-              <Button asChild variant="ghost" size="icon" className="size-7">
+              <Button asChild variant="ghost" size="icon" className="-mr-2 shrink-0">
                 <Link href={`/posts/${post.id}/edit`} aria-label="Modifier le post">
-                  <Pencil className="size-3.5" />
+                  <Pencil className="size-4" />
                 </Link>
               </Button>
             ) : null}
           </div>
 
-          <p className="text-sm whitespace-pre-wrap">{post.body}</p>
+          <p className="text-base leading-7 whitespace-pre-wrap">{post.body}</p>
 
           {imageUrls.length > 0 ? (
             <ImageGallery images={imageUrls} alt="Image du post" />

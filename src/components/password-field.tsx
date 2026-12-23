@@ -24,7 +24,7 @@ export function PasswordField({ label, error, hint, id, name, ...inputProps }: P
           id={fieldId}
           name={name}
           type={visible ? "text" : "password"}
-          className="pr-10"
+          className="pr-11"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${fieldId}-error` : undefined}
           {...inputProps}
@@ -34,7 +34,7 @@ export function PasswordField({ label, error, hint, id, name, ...inputProps }: P
           onClick={() => setVisible((value) => !value)}
           aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
           aria-pressed={visible}
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-md outline-none focus-visible:ring-[3px] disabled:pointer-events-none"
+          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg outline-none focus-visible:ring-[3px] disabled:pointer-events-none"
         >
           {visible ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
         </button>

@@ -207,6 +207,14 @@ export async function countPostLikes(postId: string): Promise<number> {
   return row?.count ?? 0;
 }
 
+export async function countPostsByAuthor(authorId: string): Promise<number> {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(posts)
+    .where(eq(posts.authorId, authorId));
+  return row?.count ?? 0;
+}
+
 export async function isPostLikedByProfile(
   postId: string,
   profileId: string,

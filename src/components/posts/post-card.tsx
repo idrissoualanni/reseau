@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowUpRight, MessageCircle, MoreHorizontal } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { ImageGallery } from "@/components/ui/image-gallery";
 import { Avatar } from "@/components/avatar";
 import { PostLikeButton } from "@/components/posts/post-like-button";
@@ -55,73 +55,90 @@ export function PostCard({ post, author, comments = [] }: PostCardProps) {
   return (
     <Card
       id={`post-${post.id}`}
-      className="scroll-mt-20 gap-0 overflow-hidden rounded-lg border py-0 transition-shadow hover:shadow-popover target:ring-primary/40 target:ring-2"
+      className="clink-rise border-border/70 bg-card shadow-card hover:shadow-popover gap-0 overflow-hidden rounded-xl border py-0 transition-[box-shadow,border-color] duration-[180ms] ease-out target:ring-primary/40 target:ring-2"
     >
-      <div className="flex items-center gap-2.5 px-4 pt-4 pb-2.5">
+      <div className="flex items-center gap-3 px-4 pt-4 pb-3 sm:px-5">
         {author ? (
           <Link
             href={`/u/${author.username}`}
-            className="hover:underline focus-visible:ring-ring inline-flex min-w-0 items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring inline-flex min-w-0 flex-1 items-center gap-3 rounded-xl outline-none focus-visible:ring-2"
           >
-            <Avatar name={author.displayName} src={author.avatarUrl} size="md" />
-            <span className="flex min-w-0 flex-col">
-              <span className="text-foreground truncate text-sm font-semibold">
+            <Avatar
+              name={author.displayName}
+              src={author.avatarUrl}
+              size="md"
+              className="size-12 shrink-0 text-base"
+            />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-foreground truncate text-base font-bold tracking-tight">
                 {author.displayName}
               </span>
-              <time
-                dateTime={post.createdAt}
-                title={formatFullDate(post.createdAt)}
-                aria-label={formatFullDate(post.createdAt)}
-                className="text-muted-foreground text-xs"
-              >
-                {formatRelativeTime(post.createdAt)}
-              </time>
+              <span className="text-muted-foreground flex items-center gap-1 text-xs">
+                <time
+                  dateTime={post.createdAt}
+                  title={formatFullDate(post.createdAt)}
+                  aria-label={formatFullDate(post.createdAt)}
+                >
+                  {formatRelativeTime(post.createdAt)}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span>Actualités</span>
+              </span>
             </span>
           </Link>
         ) : (
-          <span className="text-muted-foreground text-sm">Membre</span>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <span className="text-muted-foreground text-sm font-semibold">Membre</span>
+            <time
+              dateTime={post.createdAt}
+              title={formatFullDate(post.createdAt)}
+              aria-label={formatFullDate(post.createdAt)}
+              className="text-muted-foreground text-xs"
+            >
+              {formatRelativeTime(post.createdAt)} · Actualités
+            </time>
+          </div>
         )}
-        {!author ? (
-          <time
-            dateTime={post.createdAt}
-            title={formatFullDate(post.createdAt)}
-            aria-label={formatFullDate(post.createdAt)}
-            className="text-muted-foreground ml-auto text-xs"
-          >
-            {formatRelativeTime(post.createdAt)}
-          </time>
-        ) : null}
+
+        <Link
+          href={`/posts/${post.id}`}
+          aria-label="Ouvrir le post"
+          className="text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-ring grid size-11 shrink-0 place-items-center rounded-full outline-none transition-colors focus-visible:ring-2"
+        >
+          <MoreHorizontal className="size-5" aria-hidden="true" />
+        </Link>
       </div>
 
       {post.body.trim() ? (
         <Link
           href={`/posts/${post.id}`}
-          className="focus-visible:ring-ring group/body block px-4 pb-3 outline-none focus-visible:ring-2"
+          className="focus-visible:ring-ring group/body block px-4 pb-3 outline-none sm:px-5"
         >
-          <p className="text-foreground line-clamp-3 text-base leading-6 whitespace-pre-wrap transition-colors group-hover/body:text-foreground/85">
+          <p className="text-foreground line-clamp-4 text-base leading-7 whitespace-pre-wrap">
             {post.body}
           </p>
-          {post.body.length > 160 ? (
-            <span className="text-primary mt-1 inline-flex items-center gap-1 text-sm font-medium">
+          {post.body.length > 220 ? (
+            <span className="text-primary mt-1 inline-flex items-center gap-1 text-sm font-semibold">
               Lire la suite
-              <ArrowRight className="size-4" aria-hidden="true" />
             </span>
           ) : null}
         </Link>
       ) : null}
 
       {post.imageUrls.length > 0 ? (
-        <ImageGallery
-          images={post.imageUrls}
-          href={`/posts/${post.id}`}
-          alt="Image du post"
-          className="rounded-none"
-          imageClassName="aspect-[4/5] max-h-[32rem]"
-        />
+        <div className="px-4 pb-3 sm:px-5">
+          <ImageGallery
+            images={post.imageUrls}
+            href={`/posts/${post.id}`}
+            alt="Image du post"
+            className="rounded-xl"
+            imageClassName="aspect-[16/10] max-h-[28rem]"
+          />
+        </div>
       ) : null}
 
-      <CardContent className="p-0">
-        <div className="border-border/60 flex items-center gap-1 border-b px-2 py-1">
+      <div className="px-2.5 pb-2 sm:px-3.5">
+        <div className="flex items-center gap-1">
           <PostLikeButton
             postId={post.id}
             initialLikeCount={post.likeCount}
@@ -129,13 +146,13 @@ export function PostCard({ post, author, comments = [] }: PostCardProps) {
           />
           <Link
             href={`/posts/${post.id}`}
-            className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2.5 text-sm outline-none focus-visible:ring-2"
+            className="text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm outline-none transition-colors focus-visible:ring-2"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
             {post.commentCount > 0 ? (
               <span className="font-medium tabular-nums">{post.commentCount}</span>
             ) : (
-              <span>Commenter</span>
+              <span className="font-medium">Commenter</span>
             )}
             <span className="sr-only">
               {post.commentCount > 0
@@ -143,44 +160,49 @@ export function PostCard({ post, author, comments = [] }: PostCardProps) {
                 : "ce post"}
             </span>
           </Link>
+          <Link
+            href={`/posts/${post.id}`}
+            aria-label="Voir le post"
+            className="text-muted-foreground hover:bg-secondary hover:text-primary focus-visible:ring-ring ml-auto grid size-11 place-items-center rounded-full outline-none transition-colors focus-visible:ring-2"
+          >
+            <ArrowUpRight className="size-5" aria-hidden="true" />
+          </Link>
         </div>
+      </div>
 
-        {preview.length > 0 ? (
-          <div className="flex flex-col gap-1.5 px-4 pt-3 pb-4">
-            {post.commentCount > preview.length ? (
-              <Link
-                href={`/posts/${post.id}`}
-                className="text-muted-foreground hover:text-primary self-start text-sm font-medium"
-              >
-                Voir les {post.commentCount} commentaires
-              </Link>
-            ) : null}
-            {preview.map((comment) => (
-              <p key={comment.id} className="line-clamp-1 text-sm leading-5">
-                {comment.author ? (
-                  <Link
-                    href={`/u/${comment.author.username}`}
-                    className="font-semibold hover:underline"
-                  >
-                    {comment.author.displayName}
-                  </Link>
-                ) : (
-                  <span className="font-semibold">Membre</span>
-                )}{" "}
-                <span className="text-foreground/90">{comment.body}</span>
-              </p>
-            ))}
-            <div className="border-border/60 mt-1 flex items-center border-t pt-2.5">
-              <Link
-                href={`/posts/${post.id}`}
-                className="text-primary text-sm font-semibold hover:underline hover:underline-offset-4"
-              >
-                Répondre
-              </Link>
-            </div>
-          </div>
-        ) : null}
-      </CardContent>
+      {preview.length > 0 ? (
+        <div className="border-border/60 mx-4 flex flex-col gap-1.5 border-t px-1 pt-3 pb-4 sm:mx-5">
+          {post.commentCount > preview.length ? (
+            <Link
+              href={`/posts/${post.id}`}
+              className="text-muted-foreground hover:text-primary self-start text-sm font-medium"
+            >
+              Voir les {post.commentCount} commentaires
+            </Link>
+          ) : null}
+          {preview.map((comment) => (
+            <p key={comment.id} className="line-clamp-1 text-sm leading-5">
+              {comment.author ? (
+                <Link
+                  href={`/u/${comment.author.username}`}
+                  className="font-semibold hover:underline"
+                >
+                  {comment.author.displayName}
+                </Link>
+              ) : (
+                <span className="font-semibold">Membre</span>
+              )}{" "}
+              <span className="text-foreground/90">{comment.body}</span>
+            </p>
+          ))}
+          <Link
+            href={`/posts/${post.id}`}
+            className="text-primary mt-0.5 self-start text-sm font-semibold hover:underline hover:underline-offset-4"
+          >
+            Répondre
+          </Link>
+        </div>
+      ) : null}
     </Card>
   );
 }

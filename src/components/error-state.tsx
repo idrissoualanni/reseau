@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type ErrorStateProps = {
@@ -9,23 +9,34 @@ type ErrorStateProps = {
   onRetry?: () => void;
 };
 
-// État d'erreur obligatoire (design system §5) : message simple + « Réessayer »
-// quand une nouvelle tentative a un sens.
+// État d'erreur obligatoire (design system §7) : cause claire, issue
+// actionnable (« Réessayer »), jamais de code technique ni de message générique.
 export function ErrorState({
-  title = "Une erreur est survenue",
-  description = "Vérifie ta connexion et réessaie.",
+  title = "Impossible de charger cette page",
+  description = "Vérifie ta connexion puis réessaie.",
   onRetry,
 }: ErrorStateProps) {
   return (
     <div
       role="alert"
-      className="border-destructive/40 bg-destructive/5 flex flex-col items-center gap-3 rounded-lg border px-6 py-10 text-center"
+      className="border-destructive/30 bg-card shadow-card flex flex-col items-center gap-4 rounded-lg border px-6 py-12 text-center"
     >
-      <CircleAlert className="text-destructive size-8" aria-hidden />
-      <h2 className="text-foreground text-lg font-semibold">{title}</h2>
-      {description ? <p className="text-muted-foreground max-w-sm text-sm">{description}</p> : null}
+      <span className="bg-destructive/10 text-danger-strong flex size-14 items-center justify-center rounded-xl">
+        <CircleAlert className="size-6" aria-hidden />
+      </span>
+      <div className="space-y-1.5">
+        <h2 className="text-foreground text-lg leading-6 font-semibold tracking-tight">
+          {title}
+        </h2>
+        {description ? (
+          <p className="text-muted-foreground mx-auto max-w-sm text-sm leading-5">
+            {description}
+          </p>
+        ) : null}
+      </div>
       {onRetry ? (
         <Button variant="outline" onClick={onRetry}>
+          <RotateCw aria-hidden />
           Réessayer
         </Button>
       ) : null}

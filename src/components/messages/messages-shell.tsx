@@ -247,7 +247,10 @@ export function MessagesShell({
 
   const content = (
     <div className="flex h-[calc(100dvh-3rem)] min-h-0 flex-col md:h-dvh">
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b px-2 sm:px-4">
+      <header className="border-border/70 flex min-h-16 shrink-0 items-center gap-2 border-b px-2 sm:px-4">
+        <h1 className="text-foreground hidden shrink-0 text-base font-semibold tracking-tight md:block">
+          Messages
+        </h1>
         <ConversationSwitcher
           conversations={conversations}
           currentProfileId={currentProfileId}
@@ -260,8 +263,8 @@ export function MessagesShell({
           onAcceptRequest={(id) => void acceptRequest(id)}
           onDeclineRequest={(id) => void declineRequest(id)}
         />
-        <span className="text-muted-foreground ml-auto hidden items-center gap-1 text-[11px] sm:inline-flex">
-          <Lock className="size-3" aria-hidden="true" />
+        <span className="text-muted-foreground ml-auto hidden items-center gap-1.5 text-xs sm:inline-flex">
+          <Lock className="size-3.5" aria-hidden="true" />
           Chiffré de bout en bout
         </span>
       </header>
@@ -286,12 +289,12 @@ export function MessagesShell({
       <section className="flex min-h-0 flex-1 flex-col">
         {identityError ? (
           <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-            <span className="bg-secondary flex size-14 items-center justify-center rounded-full">
+            <span className="bg-secondary text-primary ring-border flex size-14 items-center justify-center rounded-xl ring-1">
               <Lock className="size-6" aria-hidden="true" />
             </span>
-            <div>
-              <p className="font-medium">Chiffrement indisponible</p>
-              <p className="text-muted-foreground mt-1 max-w-md text-sm">{identityError}</p>
+            <div className="space-y-1">
+              <p className="text-base font-semibold">Chiffrement indisponible</p>
+              <p className="text-muted-foreground mt-1 max-w-md text-sm leading-5">{identityError}</p>
             </div>
             <Button
               type="button"
@@ -304,7 +307,7 @@ export function MessagesShell({
           </div>
         ) : !identity ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-            <Loader2 className="text-muted-foreground size-6 animate-spin" aria-hidden="true" />
+            <Loader2 className="text-primary size-6 animate-spin" aria-hidden="true" />
             <p className="text-muted-foreground text-sm">
               Préparation de la clé de chiffrement…
             </p>
